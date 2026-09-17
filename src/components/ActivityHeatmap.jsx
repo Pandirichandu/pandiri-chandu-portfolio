@@ -132,7 +132,11 @@ const ActivityHeatmap = ({
   const hasData = Object.keys(activityMap || {}).length > 0;
 
   return (
-    <div className={`w-full select-none transition-opacity duration-300 ${isLoading ? "opacity-60" : "opacity-100"}`}>
+    <div
+      data-platform={platform}
+      aria-label={`${platform} activity heatmap`}
+      className={`w-full select-none transition-opacity duration-300 ${isLoading ? "opacity-60" : "opacity-100"}`}
+    >
       {/* Mobile Swipe Hint */}
       <div className="sm:hidden text-[10px] text-gray-400 font-mono text-right mb-1.5 flex items-center justify-end gap-1">
         <span>← Swipe to see full year →</span>

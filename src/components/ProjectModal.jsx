@@ -58,21 +58,21 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                   </p>
                 </div>
                 <div className="flex gap-4 w-full md:w-auto">
-                  {project.github && (
+                  {project.github && project.github !== "#" && (
                     <a
                       href={project.github}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
                     >
                       <FiGithub /> Source
                     </a>
                   )}
-                  {project.live && (
+                  {project.live && project.live !== "#" && (
                     <a
                       href={project.live}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:shadow-[0_0_20px_rgba(0,255,255,0.4)] text-white font-medium transition-all"
                     >
                       <FiExternalLink /> Live Demo

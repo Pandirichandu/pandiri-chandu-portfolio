@@ -1,5 +1,12 @@
 import { motion } from "framer-motion";
-import { FiAward, FiBookOpen, FiCheckCircle, FiUsers } from "react-icons/fi";
+import {
+  FiAward,
+  FiBookOpen,
+  FiCheckCircle,
+  FiCloud,
+  FiCode,
+  FiLayers,
+} from "react-icons/fi";
 import { useEffect, useState, useRef } from "react";
 
 const AnimatedCounter = ({ from, to, duration = 2, suffix = "" }) => {
@@ -13,7 +20,7 @@ const AnimatedCounter = ({ from, to, duration = 2, suffix = "" }) => {
       (entries) => {
         if (entries[0].isIntersecting) setInView(true);
       },
-      { threshold: 0.5 },
+      { threshold: 0.3 },
     );
     if (el) observer.observe(el);
     return () => {
@@ -63,40 +70,58 @@ const generateParticles = () => {
 const Achievements = () => {
   const achievements = [
     {
-      icon: FiAward,
-      title: "AP EAMCET Rank",
-      counter: { from: 10000, to: 8476, suffix: "" },
-      desc: "Secured top rank out of 300,000+ candidates in the state engineering entrance exam.",
-      color: "text-yellow-400",
-      bg: "bg-yellow-400/10",
-      border: "border-yellow-400/20",
+      icon: FiCloud,
+      title: "Azure Fundamentals",
+      counter: { from: 0, to: 900, suffix: "" },
+      desc: "Microsoft Certified: Azure Fundamentals (AZ-900) in cloud architecture, compute, and security.",
+      color: "text-blue-400",
+      bg: "bg-blue-400/10",
+      border: "border-blue-400/20",
     },
     {
-      icon: FiBookOpen,
-      title: "Research Publication",
-      counter: { from: 0, to: 1, suffix: "" },
-      desc: "Published research paper on Artificial Intelligence in Warfare Military Applications.",
-      color: "text-purple-400",
-      bg: "bg-purple-400/10",
-      border: "border-purple-400/20",
+      icon: FiLayers,
+      title: "Fabric Data Engineer",
+      counter: { from: 0, to: 1, suffix: " Cert" },
+      desc: "Microsoft Certified: Fabric Data Engineer Associate, building scalable pipelines and lakehouses.",
+      color: "text-cyan-400",
+      bg: "bg-cyan-400/10",
+      border: "border-cyan-400/20",
     },
     {
       icon: FiCheckCircle,
       title: "ServiceNow CSA",
-      counter: { from: 0, to: 1, suffix: "" },
-      desc: "Certified System Administrator, demonstrating proficiency in cloud platform management.",
+      counter: { from: 0, to: 1, suffix: " Cert" },
+      desc: "Certified System Administrator, demonstrating proficiency in cloud platform and system workflows.",
       color: "text-green-400",
       bg: "bg-green-400/10",
       border: "border-green-400/20",
     },
     {
-      icon: FiUsers,
-      title: "Scalable Systems Built",
-      counter: { from: 0, to: 100, suffix: "+" },
-      desc: "Developed architectures and applications successfully serving hundreds of concurrent users.",
-      color: "text-cyan-400",
-      bg: "bg-cyan-400/10",
-      border: "border-cyan-400/20",
+      icon: FiBookOpen,
+      title: "Research Publication",
+      counter: { from: 0, to: 1, suffix: " Paper" },
+      desc: "Published 'Artificial Intelligence in Warfare Military Applications' in IJRPR journal.",
+      color: "text-purple-400",
+      bg: "bg-purple-400/10",
+      border: "border-purple-400/20",
+    },
+    {
+      icon: FiCode,
+      title: "Core Languages",
+      counter: { from: 0, to: 4, suffix: " Langs" },
+      desc: "Certified proficiency across Python, SQL, Java, and JavaScript development.",
+      color: "text-amber-400",
+      bg: "bg-amber-400/10",
+      border: "border-amber-400/20",
+    },
+    {
+      icon: FiAward,
+      title: "AP EAMCET State Rank",
+      counter: { from: 10000, to: 8476, suffix: "" },
+      desc: "Secured rank 8,476 out of 300,000+ candidates in the state engineering entrance exam.",
+      color: "text-yellow-400",
+      bg: "bg-yellow-400/10",
+      border: "border-yellow-400/20",
     },
   ];
 
@@ -133,12 +158,12 @@ const Achievements = () => {
             viewport={{ once: true }}
             className="text-3xl md:text-5xl font-bold tracking-tight mb-4"
           >
-            Milestones & Achievements
+            Certifications & Milestones
           </motion.h2>
           <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-purple-600 mx-auto" />
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {achievements.map((item, idx) => (
             <motion.div
               key={idx}

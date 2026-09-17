@@ -4,7 +4,7 @@
  * ONLY Real Activity Data:
  * - GitHub: Pandirichandu
  * - LeetCode: chandupandiri265
- * - CodeChef: chandupandiri1
+ * - CodeChef: chandu265
  *
  * NO fake, mock, generated, or hardcoded fallback activity dates.
  * Empty days remain empty. Live APIs populate exact real activity.
@@ -12,7 +12,7 @@
 
 const GITHUB_USERNAME = "Pandirichandu";
 const LEETCODE_USERNAME = "chandupandiri265";
-const CODECHEF_USERNAME = "chandupandiri1";
+const CODECHEF_USERNAME = "chandu265";
 
 /** Convert Unix timestamp (seconds) or Date to "YYYY-MM-DD" in local time */
 function toYYYYMMDD(input) {
@@ -61,7 +61,7 @@ export const DEFAULT_STATS = {
   codechef: {
     currentRating: 1027,
     highestRating: 1110,
-    problemsSolved: 729,
+    problemsSolved: 739,
     stars: "1★",
     globalRank: "134,383",
     division: "Div 4",
@@ -209,7 +209,7 @@ export async function fetchLiveStats() {
 
           let cal = user.userCalendar?.submissionCalendar;
           if (typeof cal === "string") {
-            try { cal = JSON.parse(cal); } catch {}
+            try { cal = JSON.parse(cal); } catch { /* ignore parsing error */ }
           }
           if (cal && typeof cal === "object") {
             const calMap = {};
@@ -225,7 +225,7 @@ export async function fetchLiveStats() {
           }
         }
       }
-    } catch {}
+    } catch { /* ignore graphql errors and fallback to calendar endpoints */ }
 
     // B. Try dedicated Calendar REST endpoints if GraphQL was blocked by CORS
     if (!lcActivityFound) {
@@ -297,7 +297,7 @@ export async function fetchLiveStats() {
         const text = await res.text();
         let html = text;
         if (text.trimStart().startsWith("{")) {
-          try { html = JSON.parse(text).contents || text; } catch {}
+          try { html = JSON.parse(text).contents || text; } catch { /* ignore parsing error */ }
         }
 
         const ratingMatch  = html.match(/rating-number[^>]*>(\d+)/i);
@@ -315,7 +315,7 @@ export async function fetchLiveStats() {
               if (current > 0) results.codechef.currentRating = current;
               if (highest > 0) results.codechef.highestRating = highest;
             }
-          } catch {}
+          } catch { /* ignore rating parse error */ }
         } else {
           if (ratingMatch?.[1])  results.codechef.currentRating  = parseInt(ratingMatch[1]);
           if (highestMatch?.[1]) results.codechef.highestRating  = parseInt(highestMatch[1]);

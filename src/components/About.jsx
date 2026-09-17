@@ -86,25 +86,25 @@ const About = () => {
             className="space-y-6 text-lg text-gray-300 leading-relaxed"
           >
             <p>
-              I am a Computer Science Engineering student passionate about
-              building scalable{" "}
+              I am a Computer Science graduate with hands-on experience building{" "}
               <span className="text-cyan-400 font-medium">
-                AI-powered applications
+                full-stack & data-driven applications
               </span>{" "}
-              and modern full-stack systems.
+              using Python, SQL, React.js, Django, REST APIs, and databases.
             </p>
             <p>
-              I specialize in{" "}
+              Microsoft Certified in{" "}
               <span className="text-white font-medium">
-                React.js, Django, REST APIs, AI integration,
+                Azure Fundamentals (AZ-900)
               </span>{" "}
-              and backend engineering. I enjoy creating impactful real-world
-              products with clean architecture and modern user experiences.
+              and{" "}
+              <span className="text-white font-medium">
+                Microsoft Fabric Data Engineering
+              </span>
+              , with hands-on experience developing authentication systems, role-based applications, and analytics dashboards.
             </p>
             <p>
-              Driven by curiosity and a problem-solving mindset, I constantly
-              explore new technologies to bridge the gap between complex
-              algorithms and intuitive user interfaces.
+              Backed by a solid foundation in Data Structures & Algorithms, DBMS, OOP, and modern software development, I am passionate about engineering impactful, scalable systems.
             </p>
           </motion.div>
 

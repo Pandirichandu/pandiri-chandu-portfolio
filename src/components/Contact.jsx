@@ -8,6 +8,9 @@ import {
   FiCheck,
   FiAlertCircle,
   FiLoader,
+  FiPhone,
+  FiMapPin,
+  FiMail,
 } from "react-icons/fi";
 import { SiLeetcode } from "react-icons/si";
 import { SiCodechef } from "react-icons/si";
@@ -326,49 +329,80 @@ const Contact = () => {
             variants={staggerContainer}
             className="flex flex-col justify-between"
           >
-            <div className="space-y-6 mt-8 lg:mt-0">
+            <div className="space-y-4 mt-8 lg:mt-0">
               <motion.div
                 variants={childVariants}
-                className="glass-card p-6 rounded-2xl border border-white/5 flex items-center justify-between group hover:border-cyan-500/30 transition-colors"
+                className="glass-card p-5 rounded-2xl border border-white/5 flex items-center justify-between group hover:border-cyan-500/30 transition-colors"
               >
-                <div>
-                  <div className="text-sm text-gray-500 mb-1">
-                    Email Address
+                <div className="flex items-center gap-3.5">
+                  <div className="p-3 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                    <FiMail size={20} />
                   </div>
-                  <div className="text-lg font-medium">
-                    chandupandiri265@gmail.com
+                  <div>
+                    <div className="text-xs text-gray-500 mb-0.5">
+                      Email Address
+                    </div>
+                    <div className="text-base font-medium text-white">
+                      chandupandiri265@gmail.com
+                    </div>
                   </div>
                 </div>
                 <button
                   onClick={handleCopyEmail}
-                  className="p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors text-gray-300"
+                  className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 transition-colors text-gray-300"
                   title="Copy Email"
                   aria-label="Copy Email Address"
                 >
                   {copied ? (
-                    <span className="text-green-400 text-sm font-medium flex flex-col items-center gap-1">
-                      <FiCheck size={16} />
-                      Copied!
+                    <span className="text-green-400 text-xs font-medium flex items-center gap-1">
+                      <FiCheck size={14} /> Copied!
                     </span>
                   ) : (
-                    <FiCopy size={20} />
+                    <FiCopy size={18} />
                   )}
                 </button>
               </motion.div>
 
               <motion.div
                 variants={childVariants}
-                className="glass-card p-6 rounded-2xl border border-white/5 flex items-center justify-between group hover:border-purple-500/30 transition-colors"
+                className="glass-card p-5 rounded-2xl border border-white/5 flex items-center justify-between group hover:border-emerald-500/30 transition-colors"
               >
-                <div>
-                  <div className="text-sm text-gray-500 mb-1">Location</div>
-                  <div className="text-lg font-medium">India</div>
+                <div className="flex items-center gap-3.5">
+                  <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <FiPhone size={20} />
+                  </div>
+                  <div>
+                    <div className="text-xs text-gray-500 mb-0.5">Phone</div>
+                    <a
+                      href="tel:+919618342998"
+                      className="text-base font-medium text-white hover:text-emerald-400 transition-colors"
+                    >
+                      +91 9618342998
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                variants={childVariants}
+                className="glass-card p-5 rounded-2xl border border-white/5 flex items-center justify-between group hover:border-purple-500/30 transition-colors"
+              >
+                <div className="flex items-center gap-3.5">
+                  <div className="p-3 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                    <FiMapPin size={20} />
+                  </div>
+                  <div>
+                    <div className="text-xs text-gray-500 mb-0.5">Location</div>
+                    <div className="text-base font-medium text-white">
+                      Baruva, Srikakulam, AP, India
+                    </div>
+                  </div>
                 </div>
               </motion.div>
             </div>
 
-            <motion.div variants={childVariants} className="mt-12">
-              <h3 className="text-xl font-semibold mb-6">Social Profiles</h3>
+            <motion.div variants={childVariants} className="mt-10">
+              <h3 className="text-lg font-semibold mb-5">Social Profiles</h3>
               <div className="flex gap-4">
                 {[
                   {
@@ -380,7 +414,7 @@ const Contact = () => {
                   {
                     name: "LinkedIn",
                     icon: FiLinkedin,
-                    href: "https://www.linkedin.com/in/pandiri-chandu-18719b2b6/",
+                    href: "https://www.linkedin.com/in/pandirichandu-cp23/",
                     color: "hover:text-blue-400 hover:border-blue-400",
                   },
                   {
@@ -392,7 +426,7 @@ const Contact = () => {
                   {
                     name: "CodeChef",
                     icon: SiCodechef,
-                    href: "https://www.codechef.com/users/chandupandiri1",
+                    href: "https://www.codechef.com/users/chandu265",
                     color: "hover:text-amber-600 hover:border-amber-600",
                   },
                 ].map((social, idx) => (

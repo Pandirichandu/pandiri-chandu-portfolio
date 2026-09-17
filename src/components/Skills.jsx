@@ -3,9 +3,14 @@ import {
   SiPython,
   SiJavascript,
   SiReact,
+  SiNextdotjs,
   SiDjango,
   SiTailwindcss,
   SiMysql,
+  SiPostgresql,
+  SiMongodb,
+  SiPandas,
+  SiNumpy,
   SiGit,
   SiGithub,
   SiPostman,
@@ -17,8 +22,10 @@ import {
   FaNetworkWired,
   FaJava,
   FaHtml5,
-  FaCss3Alt,
 } from "react-icons/fa";
+import { FaMicrosoft, FaChartBar } from "react-icons/fa6";
+import { TbBrandAzure } from "react-icons/tb";
+import { VscCode } from "react-icons/vsc";
 
 const skillCategories = [
   {
@@ -26,47 +33,56 @@ const skillCategories = [
     skills: [
       { name: "Python", icon: SiPython, color: "text-blue-400" },
       { name: "Java", icon: FaJava, color: "text-red-400" },
+      { name: "SQL", icon: FaDatabase, color: "text-cyan-300" },
       { name: "JavaScript", icon: SiJavascript, color: "text-yellow-400" },
-      { name: "SQL", icon: FaDatabase, color: "text-gray-300" },
     ],
   },
   {
-    title: "Frontend",
+    title: "Web Development",
     skills: [
       { name: "React.js", icon: SiReact, color: "text-cyan-400" },
-      { name: "HTML5", icon: FaHtml5, color: "text-orange-500" },
-      { name: "CSS3", icon: FaCss3Alt, color: "text-blue-500" },
-      { name: "Tailwind CSS", icon: SiTailwindcss, color: "text-cyan-300" },
-    ],
-  },
-  {
-    title: "Backend & Database",
-    skills: [
+      { name: "Next.js", icon: SiNextdotjs, color: "text-white" },
       { name: "Django", icon: SiDjango, color: "text-green-500" },
       { name: "REST APIs", icon: FaServer, color: "text-gray-200" },
-      { name: "MySQL", icon: SiMysql, color: "text-blue-400" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, color: "text-cyan-300" },
+      { name: "HTML5 & CSS3", icon: FaHtml5, color: "text-orange-500" },
     ],
   },
   {
-    title: "Tools & Others",
+    title: "Databases",
+    skills: [
+      { name: "MySQL", icon: SiMysql, color: "text-blue-400" },
+      { name: "PostgreSQL", icon: SiPostgresql, color: "text-blue-500" },
+      { name: "MongoDB", icon: SiMongodb, color: "text-green-400" },
+    ],
+  },
+  {
+    title: "Cloud & Data Engineering",
+    skills: [
+      { name: "Microsoft Azure", icon: TbBrandAzure, color: "text-blue-400" },
+      { name: "Microsoft Fabric", icon: FaMicrosoft, color: "text-cyan-400" },
+      { name: "Pandas", icon: SiPandas, color: "text-purple-400" },
+      { name: "NumPy", icon: SiNumpy, color: "text-blue-400" },
+      { name: "Power BI & Analytics", icon: FaChartBar, color: "text-yellow-400" },
+    ],
+  },
+  {
+    title: "Tools & Platforms",
     skills: [
       { name: "Git", icon: SiGit, color: "text-orange-600" },
       { name: "GitHub", icon: SiGithub, color: "text-white" },
-      { name: "Postman", icon: SiPostman, color: "text-orange-400" },
+      { name: "VS Code", icon: VscCode, color: "text-blue-400" },
       { name: "Vercel", icon: SiVercel, color: "text-white" },
+      { name: "Postman", icon: SiPostman, color: "text-orange-400" },
     ],
   },
   {
-    title: "Core CS Subjects",
+    title: "Core CS Concepts",
     skills: [
       { name: "DSA", icon: FaNetworkWired, color: "text-purple-400" },
       { name: "DBMS", icon: FaDatabase, color: "text-cyan-400" },
-      { name: "OS", icon: FaServer, color: "text-green-400" },
-      {
-        name: "Computer Networks",
-        icon: FaNetworkWired,
-        color: "text-blue-400",
-      },
+      { name: "OOP", icon: FaServer, color: "text-yellow-400" },
+      { name: "Operating Systems", icon: FaServer, color: "text-green-400" },
     ],
   },
 ];

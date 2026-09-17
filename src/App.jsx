@@ -1,4 +1,3 @@
-import { Suspense, lazy } from "react";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { ErrorBoundary } from "react-error-boundary";
 import { Analytics } from "@vercel/analytics/react";
@@ -9,6 +8,16 @@ import ScrollProgress from "./components/ScrollProgress";
 import ParticleBackground from "./components/ParticleBackground";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import FeaturedProject from "./components/FeaturedProject";
+import About from "./components/About";
+import Skills from "./components/Skills";
+import Projects from "./components/Projects";
+import CodingStats from "./components/CodingStats";
+import Experience from "./components/Experience";
+import Achievements from "./components/Achievements";
+import Education from "./components/Education";
+import Quote from "./components/Quote";
+import Contact from "./components/Contact";
 
 // Error Fallback Component
 function ErrorFallback({ error, resetErrorBoundary }) {
@@ -35,18 +44,6 @@ function ErrorFallback({ error, resetErrorBoundary }) {
     </div>
   );
 }
-
-// Lazy load sections below the fold for better performance
-const FeaturedProject = lazy(() => import("./components/FeaturedProject"));
-const About = lazy(() => import("./components/About"));
-const Skills = lazy(() => import("./components/Skills"));
-const Projects = lazy(() => import("./components/Projects"));
-const CodingStats = lazy(() => import("./components/CodingStats"));
-const Experience = lazy(() => import("./components/Experience"));
-const Achievements = lazy(() => import("./components/Achievements"));
-const Education = lazy(() => import("./components/Education"));
-const Quote = lazy(() => import("./components/Quote"));
-const Contact = lazy(() => import("./components/Contact"));
 
 function App() {
   return (
@@ -80,25 +77,16 @@ function App() {
 
           <main>
             <Hero />
-
-            <Suspense
-              fallback={
-                <div className="h-screen flex items-center justify-center text-cyan-500">
-                  Loading...
-                </div>
-              }
-            >
-              <FeaturedProject />
-              <About />
-              <Skills />
-              <Projects />
-              <CodingStats />
-              <Experience />
-              <Achievements />
-              <Education />
-              <Quote />
-              <Contact />
-            </Suspense>
+            <FeaturedProject />
+            <About />
+            <Skills />
+            <Projects />
+            <CodingStats />
+            <Experience />
+            <Achievements />
+            <Education />
+            <Quote />
+            <Contact />
           </main>
 
           <footer className="py-8 text-center text-gray-500 text-sm border-t border-white/5">

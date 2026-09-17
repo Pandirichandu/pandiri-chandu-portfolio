@@ -111,6 +111,7 @@ const Hero = () => {
             <a
               href="/resume.pdf"
               target="_blank"
+              rel="noopener noreferrer"
               className="interactive px-6 sm:px-8 py-3 glass-card text-white font-semibold rounded-full border border-white/20 hover:bg-white/10 hover:border-cyan-400 transition-all flex items-center gap-2 text-sm sm:text-base"
             >
               <FiDownload /> Download Resume
