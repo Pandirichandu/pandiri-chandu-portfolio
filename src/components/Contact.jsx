@@ -11,11 +11,13 @@ import {
   FiPhone,
   FiMapPin,
   FiMail,
+  FiCode,
 } from "react-icons/fi";
 import { SiLeetcode } from "react-icons/si";
 import { SiCodechef } from "react-icons/si";
 import emailjs from "@emailjs/browser";
 import toast from "react-hot-toast";
+import ResumeButtons from "./ResumeButtons";
 import {
   sectionVariants,
   childVariants,
@@ -401,9 +403,14 @@ const Contact = () => {
               </motion.div>
             </div>
 
-            <motion.div variants={childVariants} className="mt-10">
+            <motion.div variants={childVariants} className="mt-8">
+              <h3 className="text-lg font-semibold mb-4">Resumes</h3>
+              <ResumeButtons variant="rounded" compact />
+            </motion.div>
+
+            <motion.div variants={childVariants} className="mt-8">
               <h3 className="text-lg font-semibold mb-5">Social Profiles</h3>
-              <div className="flex gap-4">
+              <div className="flex flex-wrap gap-4">
                 {[
                   {
                     name: "GitHub",
@@ -429,12 +436,19 @@ const Contact = () => {
                     href: "https://www.codechef.com/users/chandu265",
                     color: "hover:text-amber-600 hover:border-amber-600",
                   },
+                  {
+                    name: "Codolio",
+                    icon: FiCode,
+                    href: "https://codolio.com/profile/Chandu265",
+                    color: "hover:text-cyan-400 hover:border-cyan-400",
+                  },
                 ].map((social, idx) => (
                   <a
                     key={idx}
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
+                    title={social.name}
                     aria-label={`Visit my ${social.name} profile`}
                     className={`p-4 glass-card rounded-2xl border border-white/10 text-gray-400 transition-all duration-300 ${social.color} hover:scale-110 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent`}
                   >

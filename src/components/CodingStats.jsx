@@ -136,13 +136,23 @@ const CodingStats = () => {
             </motion.p>
           </div>
 
-          {/* Sync Button & Timestamp */}
+          {/* Sync Button, Codolio Link & Timestamp */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             {stats.lastUpdated && (
               <span className="text-xs text-gray-500 self-center">
                 Synced: <span className="text-gray-300 font-mono">{stats.lastUpdated}</span>
               </span>
             )}
+            <a
+              href="https://codolio.com/profile/Chandu265"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-card px-4 py-2 rounded-xl border border-white/10 hover:border-purple-500/40 text-sm font-medium flex items-center justify-center gap-2 hover:bg-purple-500/10 text-purple-300 transition-all duration-300"
+            >
+              <FiCode className="text-base" />
+              <span>Codolio Profile</span>
+              <FiExternalLink size={13} />
+            </a>
             <button
               onClick={() => loadData(true)}
               disabled={isRefreshing}

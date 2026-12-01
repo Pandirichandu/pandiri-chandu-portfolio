@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { FiDownload, FiArrowRight, FiGithub, FiMail } from "react-icons/fi";
+import { FiArrowRight, FiGithub, FiMail } from "react-icons/fi";
 import { SiReact, SiDjango, SiPython, SiTailwindcss } from "react-icons/si";
+import ResumeButtons from "./ResumeButtons";
 
 const roles = [
-  "Full Stack Developer",
-  "AI Enthusiast",
-  "React & Django Developer",
-  "Problem Solver",
+  "Data Engineer.",
+  "AI Enthusiast.",
+  "Full Stack Developer.",
+  "Problem Solver.",
 ];
 
 const Hero = () => {
@@ -98,42 +99,37 @@ const Hero = () => {
             systems with real-world impact.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-2 sm:mt-4">
-            <a
-              href="#projects"
-              className="interactive relative px-6 sm:px-8 py-3 bg-white text-black font-bold rounded-full overflow-hidden group transition-transform hover:scale-105 text-sm sm:text-base"
-            >
-              <span className="relative z-10 flex items-center gap-2">
-                View Projects{" "}
-                <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
-              </span>
-            </a>
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="interactive px-6 sm:px-8 py-3 glass-card text-white font-semibold rounded-full border border-white/20 hover:bg-white/10 hover:border-cyan-400 transition-all flex items-center gap-2 text-sm sm:text-base"
-            >
-              <FiDownload /> Download Resume
-            </a>
-            <div className="flex gap-3 sm:gap-4">
+          <div className="flex flex-col gap-3 sm:gap-4 mt-2 sm:mt-4">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <a
-                href="#contact"
-                className="interactive p-3 glass-card rounded-full hover:text-cyan-400 transition-colors border border-white/10 hover:border-cyan-400"
-                aria-label="Contact me"
+                href="#projects"
+                className="interactive relative px-6 sm:px-8 py-3 bg-white text-black font-bold rounded-full overflow-hidden group transition-transform hover:scale-105 text-sm sm:text-base"
               >
-                <FiMail size={20} />
+                <span className="relative z-10 flex items-center gap-2">
+                  View Projects{" "}
+                  <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
+                </span>
               </a>
-              <a
-                href="https://github.com/Pandirichandu"
-                target="_blank"
-                rel="noreferrer"
-                className="interactive p-3 glass-card rounded-full hover:text-purple-400 transition-colors border border-white/10 hover:border-purple-400"
-                aria-label="GitHub profile"
-              >
-                <FiGithub size={20} />
-              </a>
+              <div className="flex gap-3 sm:gap-4">
+                <a
+                  href="#contact"
+                  className="interactive p-3 glass-card rounded-full hover:text-cyan-400 transition-colors border border-white/10 hover:border-cyan-400"
+                  aria-label="Contact me"
+                >
+                  <FiMail size={20} />
+                </a>
+                <a
+                  href="https://github.com/Pandirichandu"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="interactive p-3 glass-card rounded-full hover:text-purple-400 transition-colors border border-white/10 hover:border-purple-400"
+                  aria-label="GitHub profile"
+                >
+                  <FiGithub size={20} />
+                </a>
+              </div>
             </div>
+            <ResumeButtons variant="pill" />
           </div>
         </motion.div>
 

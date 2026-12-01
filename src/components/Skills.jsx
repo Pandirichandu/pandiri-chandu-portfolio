@@ -15,6 +15,8 @@ import {
   SiGithub,
   SiPostman,
   SiVercel,
+  SiApachespark,
+  SiDatabricks,
 } from "react-icons/si";
 import {
   FaDatabase,
@@ -24,7 +26,7 @@ import {
   FaHtml5,
 } from "react-icons/fa";
 import { FaMicrosoft, FaChartBar } from "react-icons/fa6";
-import { TbBrandAzure } from "react-icons/tb";
+import { TbBrandAzure, TbSql } from "react-icons/tb";
 import { VscCode } from "react-icons/vsc";
 
 const skillCategories = [
@@ -174,7 +176,7 @@ const Skills = () => {
         </div>
 
         {/* Orbiting Tech Spheres Animation */}
-        <div className="mt-20 relative h-[300px] hidden md:flex items-center justify-center overflow-hidden">
+        <div className="mt-20 relative h-[450px] hidden md:flex items-center justify-center overflow-hidden">
           <div className="absolute w-[200px] h-[200px] border border-white/10 rounded-full animate-[spin_10s_linear_infinite]" />
           <div className="absolute w-[300px] h-[300px] border border-cyan-500/20 border-dashed rounded-full animate-[spin_15s_linear_infinite_reverse]" />
           <div className="absolute w-[400px] h-[400px] border border-purple-500/20 border-dotted rounded-full animate-[spin_20s_linear_infinite]" />
@@ -185,27 +187,78 @@ const Skills = () => {
             </span>
           </div>
 
-          {/* Orbiting items */}
+          {/* Inner Ring (200px): React */}
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-            className="absolute w-[200px] h-[200px]"
+            className="absolute w-[200px] h-[200px] pointer-events-none"
           >
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-black rounded-full p-1">
+            <div
+              title="React.js"
+              className="absolute -top-3 left-1/2 -translate-x-1/2 bg-black rounded-full p-1.5 border border-white/10"
+            >
               <SiReact className="text-cyan-400 text-xl" />
             </div>
           </motion.div>
+
+          {/* Middle Ring (300px): Python & Django */}
           <motion.div
             animate={{ rotate: -360 }}
             transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-            className="absolute w-[300px] h-[300px]"
+            className="absolute w-[300px] h-[300px] pointer-events-none"
           >
-            <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-black rounded-full p-2">
+            <div
+              title="Python"
+              className="absolute -top-4 left-1/2 -translate-x-1/2 bg-black rounded-full p-2 border border-white/10"
+            >
               <SiPython className="text-blue-400 text-2xl" />
             </div>
-            <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-black rounded-full p-2">
+            <div
+              title="Django"
+              className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-black rounded-full p-2 border border-white/10"
+            >
               <SiDjango className="text-green-500 text-2xl" />
             </div>
+          </motion.div>
+
+          {/* Outer Ring (400px): Azure, Databricks, PySpark & SQL */}
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+            className="absolute w-[400px] h-[400px] pointer-events-none"
+          >
+            <motion.div
+              animate={{ rotate: -360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              title="Microsoft Azure"
+              className="absolute -top-5 left-1/2 -translate-x-1/2 bg-black rounded-full p-2 border border-blue-500/30 shadow-[0_0_15px_rgba(59,130,246,0.25)]"
+            >
+              <TbBrandAzure className="text-blue-400 text-2xl" />
+            </motion.div>
+            <motion.div
+              animate={{ rotate: -360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              title="Databricks"
+              className="absolute top-1/2 -right-5 -translate-y-1/2 bg-black rounded-full p-2 border border-orange-500/30 shadow-[0_0_15px_rgba(249,115,22,0.25)]"
+            >
+              <SiDatabricks className="text-orange-500 text-2xl" />
+            </motion.div>
+            <motion.div
+              animate={{ rotate: -360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              title="PySpark"
+              className="absolute -bottom-5 left-1/2 -translate-x-1/2 bg-black rounded-full p-2 border border-amber-500/30 shadow-[0_0_15px_rgba(245,158,11,0.25)]"
+            >
+              <SiApachespark className="text-amber-400 text-2xl" />
+            </motion.div>
+            <motion.div
+              animate={{ rotate: -360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              title="SQL"
+              className="absolute top-1/2 -left-5 -translate-y-1/2 bg-black rounded-full p-2 border border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.25)]"
+            >
+              <TbSql className="text-cyan-300 text-2xl" />
+            </motion.div>
           </motion.div>
         </div>
       </div>

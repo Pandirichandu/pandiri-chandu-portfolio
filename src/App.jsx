@@ -11,9 +11,12 @@ import Hero from "./components/Hero";
 import FeaturedProject from "./components/FeaturedProject";
 import About from "./components/About";
 import Skills from "./components/Skills";
+import DataEngineeringJourney from "./components/DataEngineeringJourney";
 import Projects from "./components/Projects";
+import DataEngineeringProjects from "./components/DataEngineeringProjects";
 import CodingStats from "./components/CodingStats";
 import Experience from "./components/Experience";
+import DataEngineeringCertifications from "./components/DataEngineeringCertifications";
 import Achievements from "./components/Achievements";
 import Education from "./components/Education";
 import Quote from "./components/Quote";
@@ -51,10 +54,10 @@ function App() {
       <ErrorBoundary FallbackComponent={ErrorFallback}>
         <div className="bg-[#050505] text-white min-h-screen selection:bg-cyan-500/30">
           <Helmet>
-            <title>Pandiri Chandu | Full Stack Developer & AI Enthusiast</title>
+            <title>Pandiri Chandu | Full Stack Developer, AI & Data Engineering</title>
             <meta
               name="description"
-              content="Portfolio of Pandiri Chandu, building scalable AI-powered web applications and modern full-stack systems."
+              content="Portfolio of Pandiri Chandu, building scalable AI-powered web applications, modern full-stack systems, and Azure & Databricks Data Engineering pipelines."
             />
             <meta
               property="og:title"
@@ -62,7 +65,7 @@ function App() {
             />
             <meta
               property="og:description"
-              content="Building scalable AI-powered web applications and modern full-stack systems."
+              content="Building scalable AI-powered web applications, modern full-stack systems, and cloud Data Engineering pipelines."
             />
             <meta property="og:type" content="website" />
             <meta name="theme-color" content="#050505" />
@@ -80,9 +83,12 @@ function App() {
             <FeaturedProject />
             <About />
             <Skills />
+            <DataEngineeringJourney />
             <Projects />
+            <DataEngineeringProjects />
             <CodingStats />
             <Experience />
+            <DataEngineeringCertifications />
             <Achievements />
             <Education />
             <Quote />

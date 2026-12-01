@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useState, useRef } from "react";
+import { FiDatabase } from "react-icons/fi";
+import ResumeButtons from "./ResumeButtons";
 import {
   sectionVariants,
   childVariants,
@@ -159,6 +161,37 @@ const About = () => {
             ))}
           </motion.div>
         </div>
+
+        {/* My Journey into Data Engineering Subsection */}
+        <motion.div
+          variants={childVariants}
+          className="mt-16 glass-card p-6 md:p-8 rounded-2xl border border-cyan-500/20 relative overflow-hidden"
+        >
+          <div className="absolute -right-12 -top-12 w-48 h-48 bg-cyan-500/10 blur-[60px] pointer-events-none" />
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="space-y-4 max-w-3xl">
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-400">
+                <FiDatabase size={14} /> Continuous Technical Growth
+              </div>
+              <h3 className="text-2xl md:text-3xl font-bold text-white">
+                My Journey into Data Engineering
+              </h3>
+              <p className="text-gray-300 leading-relaxed">
+                Alongside my background in Full Stack Software Development, I have been expanding my technical skills into{" "}
+                <span className="text-cyan-400 font-medium">
+                  Data Engineering, cloud platforms, big data processing, ETL pipelines, and data analytics
+                </span>
+                . Building on my software engineering foundation, I have developed practical Data Engineering projects across Azure Data Factory, Azure SQL Database, Azure Databricks, PySpark, Delta Lake, and Microsoft Fabric—bridging application engineering with scalable data systems.
+              </p>
+            </div>
+            <div className="shrink-0">
+              <div className="text-xs font-mono uppercase tracking-wider text-gray-400 mb-3">
+                Download Resumes
+              </div>
+              <ResumeButtons variant="rounded" compact />
+            </div>
+          </div>
+        </motion.div>
       </div>
     </motion.section>
   );

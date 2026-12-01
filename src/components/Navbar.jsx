@@ -6,9 +6,12 @@ const navLinks = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
+  { name: "Data Eng", href: "#data-engineering" },
   { name: "Projects", href: "#projects" },
+  { name: "DE Projects", href: "#de-projects" },
   { name: "Analytics", href: "#stats" },
   { name: "Experience", href: "#experience" },
+  { name: "Certifications", href: "#certifications" },
   { name: "Achievements", href: "#achievements" },
   { name: "Education", href: "#education" },
   { name: "Contact", href: "#contact" },
@@ -56,25 +59,22 @@ const Navbar = () => {
         {/* Logo */}
         <a
           href="#home"
-          className="text-xl font-bold tracking-tighter flex items-center gap-2 z-50"
+          className="text-xl sm:text-2xl font-extrabold tracking-tight flex items-center z-50 shrink-0 whitespace-nowrap group"
         >
-          <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center text-white font-black text-sm">
-            PC
-          </span>
-          <span className="hidden sm:block text-transparent bg-clip-text bg-gradient-to-r from-gray-100 to-gray-400">
-            Pandiri.dev
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500 group-hover:from-cyan-300 group-hover:to-purple-400 transition-all duration-300">
+            Pandiri Chandu
           </span>
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5">
           {navLinks.map((link) => {
             const sectionId = link.href.replace("#", "");
             return (
               <a
                 key={link.name}
                 href={link.href}
-                className={`text-sm font-medium transition-colors relative group ${
+                className={`text-xs xl:text-sm font-medium whitespace-nowrap transition-colors relative group ${
                   activeSection === sectionId
                     ? "text-cyan-400"
                     : "text-gray-400 hover:text-white"
@@ -96,8 +96,9 @@ const Navbar = () => {
 
         {/* Mobile Menu Toggle */}
         <button
-          className="md:hidden text-gray-300 hover:text-white z-50"
+          className="lg:hidden text-gray-300 hover:text-white z-50"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle navigation menu"
         >
           {mobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
         </button>
@@ -110,7 +111,7 @@ const Navbar = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.2 }}
-              className="absolute top-full left-0 w-full glass bg-black/95 max-h-[80vh] overflow-y-auto custom-scrollbar flex flex-col items-center py-6 gap-5 md:hidden border-b border-white/10 shadow-2xl backdrop-blur-2xl"
+              className="absolute top-full left-0 w-full glass bg-black/95 max-h-[80vh] overflow-y-auto custom-scrollbar flex flex-col items-center py-6 gap-5 lg:hidden border-b border-white/10 shadow-2xl backdrop-blur-2xl"
             >
               {navLinks.map((link) => {
                 const sectionId = link.href.replace("#", "");
