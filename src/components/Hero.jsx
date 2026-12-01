@@ -1,7 +1,14 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { FiArrowRight, FiGithub, FiMail } from "react-icons/fi";
-import { SiReact, SiDjango, SiPython, SiTailwindcss } from "react-icons/si";
+import {
+  SiReact,
+  SiDjango,
+  SiPython,
+  SiApachespark,
+  SiDatabricks,
+} from "react-icons/si";
+import { TbBrandAzure, TbSql } from "react-icons/tb";
 import ResumeButtons from "./ResumeButtons";
 
 const roles = [
@@ -47,10 +54,13 @@ const Hero = () => {
   }, [text, isTyping, currentRoleIndex]);
 
   const floatingIcons = [
-    { Icon: SiReact, color: "#61DAFB", delay: 0, x: -160, y: -130 },
-    { Icon: SiDjango, color: "#092E20", delay: 0.2, x: 170, y: -110 },
-    { Icon: SiPython, color: "#3776AB", delay: 0.4, x: -140, y: 150 },
-    { Icon: SiTailwindcss, color: "#06B6D4", delay: 0.6, x: 150, y: 140 },
+    { Icon: TbBrandAzure, label: "Microsoft Azure", color: "#38BDF8", delay: 0.1, x: 0, y: -205 },
+    { Icon: SiDjango, label: "Django", color: "#092E20", delay: 0.25, x: 160, y: -128 },
+    { Icon: SiDatabricks, label: "Databricks", color: "#FF3621", delay: 0.4, x: 200, y: 46 },
+    { Icon: SiApachespark, label: "PySpark", color: "#F59E0B", delay: 0.55, x: 89, y: 185 },
+    { Icon: SiPython, label: "Python", color: "#3776AB", delay: 0.7, x: -89, y: 185 },
+    { Icon: TbSql, label: "SQL", color: "#22D3EE", delay: 0.85, x: -200, y: 46 },
+    { Icon: SiReact, label: "React.js", color: "#61DAFB", delay: 1.0, x: -160, y: -128 },
   ];
 
   return (
@@ -138,7 +148,7 @@ const Hero = () => {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: "easeOut" }}
-          className="relative flex justify-center items-center h-[340px] sm:h-[400px] md:h-[500px]"
+          className="relative flex justify-center items-center h-[340px] sm:h-[460px] md:h-[520px]"
         >
           {/* Animated Glow Rings */}
           <motion.div
@@ -167,6 +177,7 @@ const Hero = () => {
           {floatingIcons.map((item, index) => (
             <motion.div
               key={index}
+              title={item.label}
               animate={{
                 y: [0, -15, 0],
                 x: [0, item.x > 0 ? 10 : -10, 0],
@@ -177,7 +188,7 @@ const Hero = () => {
                 delay: item.delay,
                 ease: "easeInOut",
               }}
-              className="absolute glass p-2 sm:p-3 rounded-2xl border border-white/10 shadow-lg hidden sm:flex items-center justify-center pointer-events-none"
+              className="absolute -translate-x-1/2 -translate-y-1/2 glass p-2 sm:p-3 rounded-2xl border border-white/10 shadow-lg hidden sm:flex items-center justify-center pointer-events-none"
               style={{
                 top: `calc(50% + ${item.y}px)`,
                 left: `calc(50% + ${item.x}px)`,
