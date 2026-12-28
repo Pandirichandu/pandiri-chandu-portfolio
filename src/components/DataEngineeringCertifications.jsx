@@ -4,7 +4,9 @@ import { TbBrandAzure } from "react-icons/tb";
 import { FaMicrosoft } from "react-icons/fa6";
 import {
   FiAward,
+  FiBarChart2,
   FiCheckCircle,
+  FiDatabase,
   FiExternalLink,
   FiShield,
 } from "react-icons/fi";
@@ -15,6 +17,21 @@ import {
 } from "../utils/motionVariants";
 
 const certifications = [
+  {
+    title: "Databricks Certified Data Engineer Associate",
+    issuer: "Databricks",
+    badge: "Associate • Featured",
+    category: "Data Engineering",
+    icon: SiDatabricks,
+    color: "text-orange-400",
+    bg: "bg-orange-500/15",
+    border: "border-orange-500/40",
+    featured: true,
+    focus:
+      "Lakehouse architecture, Apache Spark, Delta Lake, incremental ETL pipelines, Unity Catalog governance, and production workflows on Databricks.",
+    credentialUrl:
+      "https://credentials.databricks.com/388a9c8d-b871-4ca2-9553-99ae85c6f309#acc.2TqyBzgs",
+  },
   {
     title: "Microsoft Certified: Azure Fundamentals (AZ-900)",
     issuer: "Microsoft",
@@ -37,9 +54,38 @@ const certifications = [
     color: "text-cyan-400",
     bg: "bg-cyan-500/10",
     border: "border-cyan-500/20",
-    focus: "Designing and implementing lakehouses, data pipelines, and analytics in Microsoft Fabric.",
+    focus:
+      "Designing and implementing lakehouses, data pipelines, and analytics in Microsoft Fabric.",
     credentialUrl:
       "https://learn.microsoft.com/api/credentials/share/en-us/PandiriChandu-8694/D012631E0F2B5EB2?sharingId=1DAC4390FB0E739",
+  },
+  {
+    title: "Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)",
+    issuer: "Microsoft",
+    badge: "DP-600",
+    category: "Analytics Engineering",
+    icon: FiBarChart2,
+    color: "text-teal-400",
+    bg: "bg-teal-500/10",
+    border: "border-teal-500/20",
+    focus:
+      "Preparing data, semantic modeling, dimensional modeling, SQL/KQL/DAX querying, and enterprise analytics in Microsoft Fabric.",
+    credentialUrl:
+      "https://learn.microsoft.com/en-us/users/pandirichandu-8694/credentials/certification/fabric-analytics-engineer-associate?tab=credentials-tab",
+  },
+  {
+    title: "Microsoft Certified: SQL AI Developer Associate (DP-800)",
+    issuer: "Microsoft",
+    badge: "DP-800",
+    category: "AI & Databases",
+    icon: FiDatabase,
+    color: "text-indigo-400",
+    bg: "bg-indigo-500/10",
+    border: "border-indigo-500/20",
+    focus:
+      "Developing AI-enabled database solutions with vector search, embeddings, T-SQL programmability, and RAG patterns across Azure SQL and Fabric.",
+    credentialUrl:
+      "https://learn.microsoft.com/en-us/users/pandirichandu-8694/credentials/certification/developing-ai-enabled-database-solutions?tab=credentials-tab",
   },
   {
     title: "Databricks Fundamentals Academy Accreditation",
@@ -50,7 +96,8 @@ const certifications = [
     color: "text-orange-400",
     bg: "bg-orange-500/10",
     border: "border-orange-500/20",
-    focus: "Databricks Lakehouse architecture, Delta Lake, and collaborative data workloads.",
+    focus:
+      "Databricks Lakehouse architecture, Delta Lake, and collaborative data workloads.",
     credentialUrl: null,
   },
   {
@@ -62,7 +109,8 @@ const certifications = [
     color: "text-amber-400",
     bg: "bg-amber-500/10",
     border: "border-amber-500/20",
-    focus: "Hands-on Databricks workflows, PySpark transformations, and data engineering pipelines.",
+    focus:
+      "Hands-on Databricks workflows, PySpark transformations, and data engineering pipelines.",
     credentialUrl: null,
   },
   {
@@ -74,7 +122,8 @@ const certifications = [
     color: "text-rose-400",
     bg: "bg-rose-500/10",
     border: "border-rose-500/20",
-    focus: "Foundational LLM concepts, retrieval-augmented generation, and AI workflows on Databricks.",
+    focus:
+      "Foundational LLM concepts, retrieval-augmented generation, and AI workflows on Databricks.",
     credentialUrl: null,
   },
   {
@@ -86,7 +135,8 @@ const certifications = [
     color: "text-emerald-400",
     bg: "bg-emerald-500/10",
     border: "border-emerald-500/20",
-    focus: "Core SQL querying, filtering, aggregations, and relational table joins.",
+    focus:
+      "Core SQL querying, filtering, aggregations, and relational table joins.",
     credentialUrl: null,
   },
   {
@@ -98,7 +148,8 @@ const certifications = [
     color: "text-green-400",
     bg: "bg-green-500/10",
     border: "border-green-500/20",
-    focus: "Complex joins, subqueries, window functions, and analytical SQL problem solving.",
+    focus:
+      "Complex joins, subqueries, window functions, and analytical SQL problem solving.",
     credentialUrl: null,
   },
   {
@@ -110,7 +161,8 @@ const certifications = [
     color: "text-purple-400",
     bg: "bg-purple-500/10",
     border: "border-purple-500/20",
-    focus: "Enterprise cloud platform administration, workflows, data schemas, and security.",
+    focus:
+      "Enterprise cloud platform administration, workflows, data schemas, and security.",
     credentialUrl:
       "https://drive.google.com/file/d/1dy_iTrxgWMHmm9TiU6xpANImjoXfHsZu/view?usp=sharing",
   },
@@ -147,8 +199,8 @@ const DataEngineeringCertifications = () => {
             variants={childVariants}
             className="text-gray-400 max-w-2xl mx-auto mb-6"
           >
-            Industry certifications spanning Microsoft Azure, Microsoft Fabric,
-            Databricks, SQL, and enterprise cloud platforms.
+            Industry certifications spanning Databricks, Microsoft Azure,
+            Microsoft Fabric, AI-enabled databases, SQL, and cloud platforms.
           </motion.p>
           <motion.div
             variants={childVariants}
@@ -168,7 +220,9 @@ const DataEngineeringCertifications = () => {
                 key={cert.title}
                 variants={childVariants}
                 whileHover={{ y: -4 }}
-                className={`glass-card p-6 rounded-2xl border ${cert.border} hover:border-white/25 transition-all duration-300 group relative overflow-hidden flex flex-col`}
+                className={`glass-card p-6 rounded-2xl border ${cert.border} hover:border-white/25 transition-all duration-300 group relative overflow-hidden flex flex-col ${
+                  cert.featured ? "sm:col-span-2 bg-gradient-to-br from-orange-500/5 via-transparent to-cyan-500/5" : ""
+                }`}
               >
                 <div
                   className={`absolute -right-8 -top-8 w-28 h-28 ${cert.bg} rounded-full blur-2xl group-hover:blur-3xl transition-all pointer-events-none`}
@@ -191,7 +245,11 @@ const DataEngineeringCertifications = () => {
                   {cert.issuer} • {cert.category}
                 </div>
 
-                <h3 className="text-base font-bold text-white mb-2.5 leading-snug group-hover:text-cyan-300 transition-colors relative z-10">
+                <h3
+                  className={`${
+                    cert.featured ? "text-lg md:text-xl" : "text-base"
+                  } font-bold text-white mb-2.5 leading-snug group-hover:text-cyan-300 transition-colors relative z-10`}
+                >
                   {cert.title}
                 </h3>
 
