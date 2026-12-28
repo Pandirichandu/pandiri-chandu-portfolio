@@ -148,7 +148,7 @@ const Hero = () => {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: "easeOut" }}
-          className="relative flex justify-center items-center h-[340px] sm:h-[460px] md:h-[520px]"
+          className="relative flex justify-center items-center h-[340px] sm:h-[500px] md:h-[520px]"
         >
           {/* Animated Glow Rings */}
           <motion.div

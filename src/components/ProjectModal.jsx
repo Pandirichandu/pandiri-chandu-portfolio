@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FiX,
@@ -12,6 +13,15 @@ import {
 import { modalVariants } from "../utils/motionVariants";
 
 const ProjectModal = ({ project, isOpen, onClose }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!project) return null;
 
   return (
@@ -43,6 +53,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
               </h3>
               <button
                 onClick={onClose}
+                aria-label="Close project details"
                 className="p-2 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors"
               >
                 <FiX size={24} />
@@ -102,7 +113,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                     <h4 className="text-xl font-semibold">Tech Stack</h4>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {project.tech.map((t) => (
+                    {(project.tech || []).map((t) => (
                       <span
                         key={t}
                         className="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300"

@@ -55,7 +55,7 @@ const Navbar = () => {
           : "py-6 bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
+      <div className="container mx-auto px-5 sm:px-6 xl:px-12 flex justify-between items-center gap-4">
         {/* Logo */}
         <a
           href="#home"
@@ -67,7 +67,7 @@ const Navbar = () => {
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5">
+        <nav className="hidden lg:flex items-center gap-2.5 xl:gap-5">
           {navLinks.map((link) => {
             const sectionId = link.href.replace("#", "");
             return (
