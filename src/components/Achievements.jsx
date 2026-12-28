@@ -5,8 +5,10 @@ import {
   FiCheckCircle,
   FiCloud,
   FiCode,
+  FiExternalLink,
   FiLayers,
 } from "react-icons/fi";
+import { SiDatabricks } from "react-icons/si";
 import { useEffect, useState, useRef } from "react";
 
 const AnimatedCounter = ({ from, to, duration = 2, suffix = "" }) => {
@@ -69,6 +71,18 @@ const generateParticles = () => {
 
 const Achievements = () => {
   const achievements = [
+    {
+      icon: SiDatabricks,
+      title: "Databricks Data Engineer Associate",
+      counter: { from: 0, to: 1, suffix: " Cert" },
+      desc: "Databricks Certified Data Engineer Associate — Lakehouse architecture, Apache Spark, Delta Lake, and Unity Catalog.",
+      color: "text-orange-400",
+      bg: "bg-orange-400/10",
+      border: "border-orange-400/30",
+      featured: true,
+      credentialUrl:
+        "https://credentials.databricks.com/388a9c8d-b871-4ca2-9553-99ae85c6f309#acc.2TqyBzgs",
+    },
     {
       icon: FiCloud,
       title: "Azure Fundamentals",
@@ -171,7 +185,9 @@ const Achievements = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className={`glass-card p-8 rounded-2xl border ${item.border} hover:border-white/30 transition-all duration-300 group overflow-hidden relative`}
+              className={`glass-card p-8 rounded-2xl border ${item.border} hover:border-white/30 transition-all duration-300 group overflow-hidden relative ${
+                item.featured ? "md:col-span-2 lg:col-span-3" : ""
+              }`}
             >
               <div
                 className={`absolute -right-10 -top-10 w-40 h-40 ${item.bg} rounded-full blur-[40px] group-hover:blur-[60px] transition-all`}
@@ -184,13 +200,25 @@ const Achievements = () => {
                   <item.icon size={28} />
                 </div>
 
-                <div>
-                  <div className={`text-4xl font-black mb-1 ${item.color}`}>
-                    <AnimatedCounter
-                      from={item.counter.from}
-                      to={item.counter.to}
-                      suffix={item.counter.suffix}
-                    />
+                <div className="flex-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                    <div className={`text-4xl font-black ${item.color}`}>
+                      <AnimatedCounter
+                        from={item.counter.from}
+                        to={item.counter.to}
+                        suffix={item.counter.suffix}
+                      />
+                    </div>
+                    {item.credentialUrl && (
+                      <a
+                        href={item.credentialUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={`inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1 rounded-full ${item.bg} ${item.color} border ${item.border} hover:border-white/40 transition-colors`}
+                      >
+                        Verify Credential <FiExternalLink size={12} />
+                      </a>
+                    )}
                   </div>
                   <h3 className="text-xl font-bold text-white mb-2">
                     {item.title}
