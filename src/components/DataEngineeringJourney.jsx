@@ -43,6 +43,7 @@ const deCategories = [
       { name: "Microsoft Azure", icon: TbBrandAzure, color: "text-blue-400", tag: "Cloud Platform" },
       { name: "Azure Data Factory", icon: TbCloudDataConnection, color: "text-cyan-400", tag: "Orchestration" },
       { name: "Azure Blob Storage", icon: FiHardDrive, color: "text-sky-400", tag: "Data Lake Storage" },
+      { name: "ADLS Gen2", icon: FiHardDrive, color: "text-cyan-300", tag: "Hierarchical Lake" },
       { name: "Azure SQL Database", icon: TbDatabase, color: "text-blue-300", tag: "Cloud RDBMS" },
       { name: "Microsoft Fabric", icon: FaMicrosoft, color: "text-teal-400", tag: "Unified Analytics" },
     ],
@@ -64,6 +65,7 @@ const deCategories = [
     items: [
       { name: "ETL/ELT", icon: FiGitMerge, color: "text-emerald-400", tag: "Data Pipelines" },
       { name: "Data Warehousing", icon: FiServer, color: "text-purple-400", tag: "STG • ODS • RPT" },
+      { name: "Data Modeling", icon: FiDatabase, color: "text-blue-400", tag: "Dimensional & Relational" },
       { name: "Medallion Architecture", icon: FiLayers, color: "text-amber-400", tag: "Bronze • Silver • Gold" },
     ],
   },

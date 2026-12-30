@@ -17,6 +17,7 @@ import {
   SiVercel,
   SiApachespark,
   SiDatabricks,
+  SiJupyter,
 } from "react-icons/si";
 import {
   FaDatabase,
@@ -56,6 +57,7 @@ const skillCategories = [
       { name: "MySQL", icon: SiMysql, color: "text-blue-400" },
       { name: "PostgreSQL", icon: SiPostgresql, color: "text-blue-500" },
       { name: "MongoDB", icon: SiMongodb, color: "text-green-400" },
+      { name: "Azure SQL Database", icon: FaDatabase, color: "text-cyan-400" },
     ],
   },
   {
@@ -73,6 +75,7 @@ const skillCategories = [
     skills: [
       { name: "Git", icon: SiGit, color: "text-orange-600" },
       { name: "GitHub", icon: SiGithub, color: "text-white" },
+      { name: "Jupyter Notebook", icon: SiJupyter, color: "text-orange-400" },
       { name: "VS Code", icon: VscCode, color: "text-blue-400" },
       { name: "Vercel", icon: SiVercel, color: "text-white" },
       { name: "Postman", icon: SiPostman, color: "text-orange-400" },

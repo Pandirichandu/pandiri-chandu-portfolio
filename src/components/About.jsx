@@ -88,25 +88,45 @@ const About = () => {
             className="space-y-6 text-lg text-gray-300 leading-relaxed"
           >
             <p>
-              I am a Computer Science graduate with hands-on experience building{" "}
-              <span className="text-cyan-400 font-medium">
-                full-stack & data-driven applications
-              </span>{" "}
-              using Python, SQL, React.js, Django, REST APIs, and databases.
+              I am a Computer Science and Engineering graduate (2026) from{" "}
+              <span className="text-white font-medium">
+                GMR Institute of Technology
+              </span>
+              , passionate about Data Engineering, Cloud Technologies, and
+              building scalable, reliable data and software solutions.
             </p>
             <p>
-              Microsoft Certified in{" "}
+              My primary career focus is{" "}
+              <span className="text-cyan-400 font-medium">
+                Azure Data Engineering
+              </span>
+              , with hands-on project experience in SQL, Python, PySpark, Azure
+              Data Factory, Azure Databricks, Microsoft Fabric, and Delta Lake,
+              alongside Full Stack & AI application development using React.js,
+              Django, and REST APIs.
+            </p>
+            <p>
+              Certified as a{" "}
+              <span className="text-white font-medium">
+                Databricks Certified Data Engineer Associate
+              </span>{" "}
+              and Microsoft Certified across{" "}
+              <span className="text-white font-medium">
+                Fabric Data Engineer (DP-700)
+              </span>
+              ,{" "}
+              <span className="text-white font-medium">
+                Fabric Analytics Engineer (DP-600)
+              </span>
+              ,{" "}
+              <span className="text-white font-medium">
+                SQL AI Developer (DP-800)
+              </span>
+              , and{" "}
               <span className="text-white font-medium">
                 Azure Fundamentals (AZ-900)
-              </span>{" "}
-              and{" "}
-              <span className="text-white font-medium">
-                Microsoft Fabric Data Engineering
               </span>
-              , with hands-on experience developing authentication systems, role-based applications, and analytics dashboards.
-            </p>
-            <p>
-              Backed by a solid foundation in Data Structures & Algorithms, DBMS, OOP, and modern software development, I am passionate about engineering impactful, scalable systems.
+              , backed by a strong foundation in DSA, DBMS, and OOP.
             </p>
           </motion.div>
 
@@ -130,7 +150,7 @@ const About = () => {
               },
               {
                 label: "Technologies",
-                value: 5,
+                value: 15,
                 suffix: "+",
                 color: "from-green-400 to-emerald-500",
               },
@@ -177,12 +197,26 @@ const About = () => {
                 My Journey into Data Engineering
               </h3>
               <p className="text-gray-300 leading-relaxed">
-                Alongside my background in Full Stack Software Development, I have been expanding my technical skills into{" "}
+                Alongside my background in Full Stack Software Development, my primary focus is{" "}
                 <span className="text-cyan-400 font-medium">
-                  Data Engineering, cloud platforms, big data processing, ETL pipelines, and data analytics
+                  Azure Data Engineering, ETL/ELT pipelines, Medallion Architecture, and big data analytics
                 </span>
-                . Building on my software engineering foundation, I have developed practical Data Engineering projects across Azure Data Factory, Azure SQL Database, Azure Databricks, PySpark, Delta Lake, and Microsoft Fabric—bridging application engineering with scalable data systems.
+                . Building on my software engineering foundation, I have developed practical Data Engineering projects across Azure Data Factory, ADLS Gen2 / Blob Storage, Azure SQL Database, Azure Databricks, PySpark, Delta Lake, and Microsoft Fabric.
               </p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                {[
+                  "Entry-Level Data Engineer",
+                  "Junior Data Engineer",
+                  "Data Engineering Intern",
+                ].map((role) => (
+                  <span
+                    key={role}
+                    className="text-xs font-mono px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300"
+                  >
+                    Open to: {role}
+                  </span>
+                ))}
+              </div>
             </div>
             <div className="shrink-0">
               <div className="text-xs font-mono uppercase tracking-wider text-gray-400 mb-3">

@@ -204,10 +204,26 @@ const Contact = () => {
               Connect
             </span>
           </h2>
-          <p className="text-gray-400 max-w-xl mx-auto">
-            Currently open to new opportunities. Whether you have a question or
-            just want to say hi, I'll try my best to get back to you!
+          <p className="text-gray-400 max-w-2xl mx-auto">
+            Open to Entry-Level Data Engineer, Junior Data Engineer, and Data
+            Engineering Intern roles — as well as Full Stack & Cloud projects.
+            Let's connect!
           </p>
+          <div className="flex flex-wrap justify-center gap-2 mt-4">
+            {[
+              "Azure Data Engineering",
+              "Cloud Data Engineering",
+              "Big Data",
+              "Data Analytics",
+            ].map((interest) => (
+              <span
+                key={interest}
+                className="text-xs font-mono px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300"
+              >
+                {interest}
+              </span>
+            ))}
+          </div>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">

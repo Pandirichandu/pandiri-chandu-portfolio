@@ -132,6 +132,29 @@ const otherProjects = [
     scalability:
       "Microservices architecture allows the resume parsing engine to scale independently from the main web application.",
   },
+  {
+    title: "Emotion Monitoring & Student Engagement System",
+    description:
+      "An academic computer-vision system for monitoring classroom engagement and emotional states to support educator insights.",
+    fullDescription:
+      "An academic AI project analyzing facial expressions and engagement indicators in real time to provide actionable feedback on student attentiveness and learning trends.",
+    tech: ["Python", "OpenCV", "Deep Learning", "Computer Vision"],
+    github: "#",
+    live: "#",
+    architecture:
+      "Video frame processing pipeline in Python and OpenCV extracts facial landmarks and feeds them into a trained emotion classification model to aggregate session-level engagement metrics.",
+    challenges: [
+      "Maintaining accurate facial emotion classification across varying lighting and head poses.",
+      "Optimizing inference frame rates for smooth real-time engagement tracking.",
+    ],
+    features: [
+      "Real-time facial emotion detection",
+      "Student engagement trend tracking",
+      "Session analytics summary",
+    ],
+    scalability:
+      "Modular frame sampling and lightweight inference pipelines allow the analyzer to process concurrent classroom streams efficiently.",
+  },
 ];
 
 const Projects = () => {

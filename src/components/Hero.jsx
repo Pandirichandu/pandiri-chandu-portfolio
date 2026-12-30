@@ -105,8 +105,9 @@ const Hero = () => {
           </div>
 
           <p className="text-gray-400 text-base md:text-lg max-w-xl leading-relaxed">
-            Building scalable AI-powered web applications and modern full-stack
-            systems with real-world impact.
+            Computer Science & Engineering graduate (2026) focused on Azure Data
+            Engineering, scalable ETL/ELT pipelines, AI-powered solutions, and
+            modern full-stack applications.
           </p>
 
           <div className="flex flex-col gap-3 sm:gap-4 mt-2 sm:mt-4">
