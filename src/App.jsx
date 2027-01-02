@@ -2,10 +2,7 @@ import { Helmet, HelmetProvider } from "react-helmet-async";
 import { ErrorBoundary } from "react-error-boundary";
 import { Analytics } from "@vercel/analytics/react";
 import { Toaster } from "react-hot-toast";
-import Preloader from "./components/Preloader";
-import CustomCursor from "./components/CustomCursor";
 import ScrollProgress from "./components/ScrollProgress";
-import ParticleBackground from "./components/ParticleBackground";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import FeaturedProject from "./components/FeaturedProject";
@@ -22,26 +19,25 @@ import Education from "./components/Education";
 import Quote from "./components/Quote";
 import Contact from "./components/Contact";
 
-// Error Fallback Component
 function ErrorFallback({ error, resetErrorBoundary }) {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#050505] text-white p-6">
-      <div className="glass-card p-8 rounded-3xl border border-red-500/20 max-w-lg text-center">
-        <h2 className="text-3xl font-bold text-red-400 mb-4">
-          System Anomaly Detected
+    <div className="min-h-screen flex flex-col items-center justify-center bg-[#09090b] text-zinc-100 p-6">
+      <div className="glass-card p-8 rounded-2xl border border-red-500/20 max-w-lg text-center">
+        <h2 className="text-2xl font-bold text-red-400 mb-3">
+          Something went wrong
         </h2>
-        <p className="text-gray-400 mb-6">
-          A critical error occurred in the interface. Please try reloading the
-          system.
+        <p className="text-zinc-400 mb-6 text-sm">
+          An unexpected error occurred while rendering the page. Please try
+          reloading.
         </p>
-        <pre className="text-sm text-red-300/70 bg-red-900/10 p-4 rounded-xl text-left overflow-auto mb-6">
+        <pre className="text-xs text-red-300/80 bg-red-950/30 p-4 rounded-xl text-left overflow-auto mb-6 border border-red-500/10">
           {error.message}
         </pre>
         <button
           onClick={resetErrorBoundary}
-          className="px-6 py-3 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 rounded-xl transition-all"
+          className="px-6 py-2.5 bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-sm rounded-xl transition-colors"
         >
-          Reboot System
+          Reload Page
         </button>
       </div>
     </div>
@@ -52,12 +48,14 @@ function App() {
   return (
     <HelmetProvider>
       <ErrorBoundary FallbackComponent={ErrorFallback}>
-        <div className="bg-[#050505] text-white min-h-screen selection:bg-cyan-500/30">
+        <div className="text-zinc-100 min-h-screen selection:bg-sky-500/25">
           <Helmet>
-            <title>Pandiri Chandu | Full Stack Developer, AI & Data Engineering</title>
+            <title>
+              Pandiri Chandu | Data Engineer, Full Stack & AI Developer
+            </title>
             <meta
               name="description"
-              content="Portfolio of Pandiri Chandu, building scalable AI-powered web applications, modern full-stack systems, and Azure & Databricks Data Engineering pipelines."
+              content="Portfolio of Pandiri Chandu, building scalable Azure Data Engineering pipelines, AI-powered solutions, and modern full-stack applications."
             />
             <meta
               property="og:title"
@@ -65,17 +63,13 @@ function App() {
             />
             <meta
               property="og:description"
-              content="Building scalable AI-powered web applications, modern full-stack systems, and cloud Data Engineering pipelines."
+              content="Building scalable Azure Data Engineering pipelines, AI-powered applications, and modern full-stack systems."
             />
             <meta property="og:type" content="website" />
-            <meta name="theme-color" content="#050505" />
+            <meta name="theme-color" content="#09090b" />
           </Helmet>
 
-          <Preloader />
-          <CustomCursor />
           <ScrollProgress />
-          <ParticleBackground />
-
           <Navbar />
 
           <main>
@@ -95,37 +89,36 @@ function App() {
             <Contact />
           </main>
 
-          <footer className="py-8 text-center text-gray-500 text-sm border-t border-white/5">
-            <p>
+          <footer className="py-10 text-center text-zinc-500 text-sm border-t border-zinc-800/80 bg-zinc-950/60">
+            <p className="text-zinc-400">
               © {new Date().getFullYear()} Pandiri Chandu. All rights reserved.
             </p>
-            <p className="mt-2 text-xs">
-              Designed with React, Tailwind & Framer Motion.
+            <p className="mt-1.5 text-xs text-zinc-500">
+              Data Engineering • Full Stack Development • Cloud Architecture
             </p>
           </footer>
         </div>
-        <Toaster 
+        <Toaster
           position="bottom-right"
           toastOptions={{
             style: {
-              background: '#111827', // Tailwind gray-900
-              color: '#fff',
-              border: '1px solid rgba(255,255,255,0.1)',
-              borderRadius: '16px',
-              padding: '16px',
-              boxShadow: '0 4px 30px rgba(0, 0, 0, 0.5)',
-              backdropFilter: 'blur(10px)',
+              background: "#18181b",
+              color: "#fafafa",
+              border: "1px solid #27272a",
+              borderRadius: "12px",
+              padding: "14px 16px",
+              boxShadow: "0 10px 30px rgba(0, 0, 0, 0.5)",
             },
             success: {
               iconTheme: {
-                primary: '#4ade80',
-                secondary: '#111827',
+                primary: "#34d399",
+                secondary: "#18181b",
               },
             },
             error: {
               iconTheme: {
-                primary: '#ef4444',
-                secondary: '#111827',
+                primary: "#f87171",
+                secondary: "#18181b",
               },
             },
           }}

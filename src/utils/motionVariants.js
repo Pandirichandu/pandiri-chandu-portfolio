@@ -1,42 +1,38 @@
 export const sectionVariants = {
-  hidden: { opacity: 0, y: 40, filter: "blur(10px)" },
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: {
-      duration: 0.8,
-      ease: [0.25, 0.1, 0.25, 1.0], // custom smooth ease
-      staggerChildren: 0.15,
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1],
+      staggerChildren: 0.1,
     },
   },
 };
 
 export const childVariants = {
-  hidden: { opacity: 0, y: 20, filter: "blur(5px)" },
+  hidden: { opacity: 0, y: 16 },
   visible: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.6, ease: "easeOut" },
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
 export const modalVariants = {
-  hidden: { opacity: 0, scale: 0.95, filter: "blur(10px)", y: 20 },
+  hidden: { opacity: 0, scale: 0.96, y: 16 },
   visible: {
     opacity: 1,
     scale: 1,
-    filter: "blur(0px)",
     y: 0,
-    transition: { duration: 0.5, ease: "easeOut" },
+    transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
   },
   exit: {
     opacity: 0,
-    scale: 0.95,
-    filter: "blur(10px)",
-    y: 20,
-    transition: { duration: 0.3, ease: "easeIn" },
+    scale: 0.96,
+    y: 12,
+    transition: { duration: 0.2, ease: "easeIn" },
   },
 };
 
@@ -45,7 +41,7 @@ export const staggerContainer = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1,
+      staggerChildren: 0.08,
     },
   },
 };

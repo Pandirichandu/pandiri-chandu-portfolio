@@ -88,14 +88,14 @@ const ResumeButtons = ({
             download={resume.filename}
             onClick={(e) => triggerPdfDownload(e, resume, setDownloadingId)}
             aria-label={resume.label}
-            className={`interactive ${radiusClass} ${paddingClass} font-semibold transition-all duration-300 flex items-center gap-2 ${
+            className={`${radiusClass} ${paddingClass} font-medium transition-all duration-200 flex items-center gap-2 ${
               resume.primary
-                ? "bg-gradient-to-r from-cyan-500/20 to-purple-500/20 text-white border border-cyan-400/50 hover:border-cyan-300 hover:shadow-[0_0_20px_rgba(0,255,255,0.25)] hover:from-cyan-500/30 hover:to-purple-500/30"
-                : "glass-card text-white border border-white/20 hover:bg-white/10 hover:border-cyan-400"
+                ? "bg-sky-500/15 text-sky-300 border border-sky-500/40 hover:bg-sky-500/25 hover:border-sky-400 hover:text-white"
+                : "bg-zinc-900/80 text-zinc-200 border border-zinc-700/80 hover:bg-zinc-800 hover:border-zinc-600 hover:text-white"
             } ${isLoading ? "opacity-70 pointer-events-none" : ""}`}
           >
             <FiDownload
-              className={`shrink-0 ${resume.primary ? "text-cyan-400" : "text-gray-300"} ${
+              className={`shrink-0 ${resume.primary ? "text-sky-400" : "text-zinc-400"} ${
                 isLoading ? "animate-bounce" : ""
               }`}
             />

@@ -193,18 +193,12 @@ const Contact = () => {
       whileInView="visible"
       viewport={{ once: true, margin: "-100px" }}
     >
-      {/* Background Elements */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-t from-cyan-900/20 to-transparent blur-[100px] pointer-events-none" />
-
       <div className="container mx-auto px-6 relative z-10">
-        <motion.div variants={childVariants} className="text-center mb-16">
-          <h2 className="text-4xl md:text-6xl font-black tracking-tight mb-4">
-            Let's{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
-              Connect
-            </span>
+        <motion.div variants={childVariants} className="text-center mb-14">
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-zinc-50">
+            Let's <span className="text-sky-400">Connect</span>
           </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
+          <p className="text-zinc-400 max-w-2xl mx-auto">
             Open to Entry-Level Data Engineer, Junior Data Engineer, and Data
             Engineering Intern roles — as well as Full Stack & Cloud projects.
             Let's connect!
@@ -218,7 +212,7 @@ const Contact = () => {
             ].map((interest) => (
               <span
                 key={interest}
-                className="text-xs font-mono px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300"
+                className="text-xs font-mono px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300"
               >
                 {interest}
               </span>
@@ -230,7 +224,7 @@ const Contact = () => {
           {/* Contact Form */}
           <motion.div
             variants={childVariants}
-            className="glass-card p-8 rounded-3xl border border-white/10 relative"
+            className="glass-card p-8 rounded-2xl border border-zinc-800 relative"
           >
             <form ref={formRef} onSubmit={sendEmail} className="space-y-8" noValidate>
               <div className="space-y-2 relative">
@@ -321,7 +315,7 @@ const Contact = () => {
                 type="submit"
                 disabled={isSubmitting || cooldownTime > 0}
                 aria-label={isSubmitting ? "Sending message" : "Send message"}
-                className="w-full py-4 mt-2 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold tracking-wide hover:shadow-[0_0_20px_rgba(0,255,255,0.4)] transition-all flex items-center justify-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full py-3.5 mt-2 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 font-semibold tracking-wide transition-colors flex items-center justify-center gap-2 group disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <>

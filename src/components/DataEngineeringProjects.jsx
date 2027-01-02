@@ -156,40 +156,37 @@ const DataEngineeringProjects = () => {
       whileInView="visible"
       viewport={{ once: true, margin: "-100px" }}
     >
-      <div className="absolute top-1/3 right-0 w-[450px] h-[450px] bg-blue-900/10 blur-[130px] rounded-full pointer-events-none" />
-
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Heading */}
-        <div className="text-center mb-16">
+        <div className="mb-14">
           <motion.div
             variants={childVariants}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono uppercase tracking-widest mb-4"
+            className="flex items-center gap-3 mb-3"
           >
-            <FiDatabase size={14} /> Pipelines • Lakehouse • Analytics
+            <div className="h-[1px] w-8 bg-sky-400" />
+            <span className="text-sky-400 font-mono text-xs uppercase tracking-widest flex items-center gap-2">
+              <FiDatabase size={13} /> Pipelines • Lakehouse • Analytics
+            </span>
           </motion.div>
           <motion.h2
             variants={childVariants}
-            className="text-3xl md:text-5xl font-bold tracking-tight mb-4"
+            className="text-3xl md:text-5xl font-bold tracking-tight mb-3 text-zinc-50"
           >
             Data Engineering Projects
           </motion.h2>
           <motion.p
             variants={childVariants}
-            className="text-gray-400 max-w-2xl mx-auto mb-6"
+            className="text-zinc-400 max-w-2xl"
           >
-            Practical cloud data warehousing, Medallion lakehouse pipelines, and
+            Cloud data warehousing, Medallion lakehouse pipelines, and
             interactive analytics applications built alongside my Full Stack & AI
             projects.
           </motion.p>
-          <motion.div
-            variants={childVariants}
-            className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-purple-600 mx-auto"
-          />
         </div>
 
         {/* Project Cards Grid */}
         <motion.div
-          className="grid lg:grid-cols-3 gap-8"
+          className="grid lg:grid-cols-3 gap-6"
           variants={staggerContainer}
         >
           {deProjects.map((project) => {
@@ -199,16 +196,12 @@ const DataEngineeringProjects = () => {
                 key={project.title}
                 variants={childVariants}
                 onClick={() => setSelectedProject(project)}
-                className="interactive glass-card rounded-2xl border border-white/10 hover:-translate-y-2 hover:border-cyan-500/40 transition-all duration-300 group flex flex-col h-full relative overflow-hidden cursor-pointer p-7"
+                className="glass-card rounded-2xl border border-zinc-800 hover:-translate-y-1 hover:border-zinc-700 transition-all duration-300 group flex flex-col h-full relative overflow-hidden cursor-pointer p-7"
               >
-                <div
-                  className={`absolute -top-16 -right-16 w-44 h-44 bg-gradient-to-br ${project.accent} opacity-10 blur-3xl group-hover:opacity-20 transition-opacity pointer-events-none`}
-                />
-
                 {/* Top Meta Row */}
                 <div className="flex items-start justify-between gap-3 mb-5 relative z-10">
-                  <div className="w-12 h-12 rounded-xl bg-cyan-900/30 border border-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:bg-cyan-900/50 transition-colors shrink-0">
-                    <Icon size={24} />
+                  <div className="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 shrink-0">
+                    <Icon size={22} />
                   </div>
                   <span
                     className={`text-[11px] font-mono px-2.5 py-1 rounded-full border ${project.badgeColor}`}
@@ -217,15 +210,15 @@ const DataEngineeringProjects = () => {
                   </span>
                 </div>
 
-                <div className="text-xs font-mono text-gray-400 uppercase tracking-wider mb-2 relative z-10">
+                <div className="text-xs font-mono text-zinc-400 uppercase tracking-wider mb-2 relative z-10">
                   {project.category}
                 </div>
 
-                <h3 className="text-xl font-bold mb-3 text-white group-hover:text-cyan-400 transition-colors relative z-10">
+                <h3 className="text-xl font-semibold mb-3 text-zinc-100 group-hover:text-sky-400 transition-colors relative z-10">
                   {project.title}
                 </h3>
 
-                <p className="text-gray-400 text-sm leading-relaxed mb-5 relative z-10">
+                <p className="text-zinc-400 text-sm leading-relaxed mb-5 relative z-10">
                   {project.description}
                 </p>
 
@@ -234,10 +227,10 @@ const DataEngineeringProjects = () => {
                   {project.highlights.map((item, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-2 text-xs text-gray-300 leading-relaxed"
+                      className="flex items-start gap-2 text-xs text-zinc-300 leading-relaxed"
                     >
                       <FiCheckCircle
-                        className="text-cyan-400 mt-0.5 shrink-0"
+                        className="text-sky-400 mt-0.5 shrink-0"
                         size={13}
                       />
                       <span>{item}</span>
@@ -250,7 +243,7 @@ const DataEngineeringProjects = () => {
                   {project.tech.map((tech) => (
                     <span
                       key={tech}
-                      className="text-xs font-mono text-gray-300 bg-white/5 border border-white/10 px-2.5 py-1 rounded-md"
+                      className="text-xs font-mono text-zinc-300 bg-zinc-800/80 border border-zinc-700/60 px-2.5 py-1 rounded-md"
                     >
                       {tech}
                     </span>
@@ -258,7 +251,7 @@ const DataEngineeringProjects = () => {
                 </div>
 
                 {/* Modal Prompt Footer */}
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-cyan-400 group-hover:text-cyan-300 relative z-10">
+                <div className="pt-4 border-t border-zinc-800 flex items-center justify-between text-xs font-mono text-sky-400 group-hover:text-sky-300 relative z-10">
                   <span>View Architecture & Case Study</span>
                   <FiArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
@@ -272,7 +265,7 @@ const DataEngineeringProjects = () => {
             href="https://github.com/Pandirichandu?tab=repositories"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 transition-colors border-b border-cyan-400/30 hover:border-cyan-400 pb-1 text-sm sm:text-base"
+            className="inline-flex items-center gap-2 text-sky-400 hover:text-sky-300 transition-colors border-b border-sky-400/30 hover:border-sky-400 pb-1 text-sm"
           >
             Explore GitHub Repositories <FiExternalLink />
           </a>

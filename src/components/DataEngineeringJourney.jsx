@@ -102,32 +102,24 @@ const DataEngineeringJourney = () => {
       whileInView="visible"
       viewport={{ once: true, margin: "-100px" }}
     >
-      {/* Subtle Ambient Glows */}
-      <div className="absolute top-1/4 -left-32 w-[420px] h-[420px] bg-cyan-900/15 blur-[130px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-32 w-[420px] h-[420px] bg-purple-900/15 blur-[130px] rounded-full pointer-events-none" />
-
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
         <motion.div variants={childVariants} className="mb-12">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="h-[1px] w-12 bg-cyan-400" />
-            <span className="text-cyan-400 font-mono text-xs sm:text-sm tracking-widest uppercase flex items-center gap-2">
+          <div className="flex items-center gap-3 mb-3">
+            <div className="h-[1px] w-8 bg-sky-400" />
+            <span className="text-sky-400 font-mono text-xs tracking-widest uppercase flex items-center gap-2">
               <FiDatabase /> Cloud & Big Data Specialization
             </span>
           </div>
           <div className="flex items-center gap-4 mb-6">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
-              Data Engineering{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500">
-                Journey
-              </span>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-zinc-50">
+              Data Engineering Journey
             </h2>
-            <div className="h-[1px] flex-1 bg-gradient-to-r from-cyan-500/50 to-transparent hidden sm:block" />
+            <div className="h-[1px] flex-1 bg-zinc-800 hidden sm:block" />
           </div>
 
-          <div className="glass-card p-6 md:p-8 rounded-2xl border border-white/10 max-w-4xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-40 h-40 bg-cyan-500/10 blur-[60px] pointer-events-none" />
-            <p className="text-gray-300 text-base md:text-lg leading-relaxed relative z-10">
+          <div className="glass-card p-6 md:p-8 rounded-2xl border border-zinc-800 max-w-4xl">
+            <p className="text-zinc-300 text-base md:text-lg leading-relaxed">
               Alongside my background in Full Stack Development and Artificial
               Intelligence, I have been expanding my technical skills into Data
               Engineering. I am developing practical knowledge of SQL, Python,
@@ -147,16 +139,16 @@ const DataEngineeringJourney = () => {
           {pipelineStages.map((item, idx) => (
             <div
               key={item.stage}
-              className={`glass-card px-5 py-4 rounded-xl border ${item.border} flex items-center justify-between gap-3`}
+              className="glass-card px-5 py-4 rounded-xl border border-zinc-800 flex items-center justify-between gap-3"
             >
               <div>
                 <div className={`text-xs font-mono uppercase tracking-wider mb-1 ${item.color}`}>
                   {item.stage}
                 </div>
-                <div className="text-sm text-gray-300">{item.detail}</div>
+                <div className="text-sm text-zinc-300">{item.detail}</div>
               </div>
               {idx < pipelineStages.length - 1 && (
-                <FiArrowRight className="text-gray-600 hidden md:block shrink-0" />
+                <FiArrowRight className="text-zinc-600 hidden md:block shrink-0" />
               )}
             </div>
           ))}
@@ -165,44 +157,37 @@ const DataEngineeringJourney = () => {
         {/* Categorized Technology Cards */}
         <motion.div
           variants={staggerContainer}
-          className="grid md:grid-cols-2 gap-8"
+          className="grid md:grid-cols-2 gap-6"
         >
           {deCategories.map((category) => (
             <motion.div
               key={category.title}
               variants={childVariants}
-              className={`glass-card p-6 md:p-7 rounded-2xl border border-white/5 ${category.borderHover} transition-all duration-300 group relative overflow-hidden`}
+              className="glass-card p-6 md:p-7 rounded-2xl border border-zinc-800 hover:border-zinc-700 transition-all duration-300"
             >
-              <div
-                className={`absolute -top-12 -right-12 w-36 h-36 bg-gradient-to-br ${category.accent} opacity-10 blur-3xl group-hover:opacity-20 transition-opacity pointer-events-none`}
-              />
-
-              <h3 className="text-xl font-semibold text-white mb-5 flex items-center gap-3">
-                <span
-                  className={`w-2 h-6 rounded-full bg-gradient-to-b ${category.accent}`}
-                />
+              <h3 className="text-lg font-semibold text-zinc-100 mb-5 flex items-center gap-3">
+                <span className="w-1.5 h-5 rounded-full bg-sky-400" />
                 {category.title}
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {category.items.map((tech) => (
-                  <motion.div
+                  <div
                     key={tech.name}
-                    whileHover={{ y: -2 }}
-                    className="flex items-center gap-3 bg-gray-900/60 hover:bg-gray-800/70 px-3.5 py-3 rounded-xl border border-white/5 hover:border-cyan-500/40 transition-all"
+                    className="flex items-center gap-3 bg-zinc-900/90 hover:bg-zinc-800/90 px-3.5 py-3 rounded-xl border border-zinc-800 hover:border-zinc-700 transition-colors"
                   >
-                    <div className="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-lg bg-zinc-800/80 flex items-center justify-center shrink-0">
                       <tech.icon className={`text-xl ${tech.color}`} />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-sm font-medium text-white truncate">
+                      <div className="text-sm font-medium text-zinc-100 truncate">
                         {tech.name}
                       </div>
-                      <div className="text-[11px] font-mono text-gray-500 truncate">
+                      <div className="text-[11px] font-mono text-zinc-500 truncate">
                         {tech.tag}
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </motion.div>

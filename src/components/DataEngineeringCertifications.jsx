@@ -178,40 +178,37 @@ const DataEngineeringCertifications = () => {
       whileInView="visible"
       viewport={{ once: true, margin: "-100px" }}
     >
-      <div className="absolute top-0 left-1/3 w-[500px] h-[350px] bg-cyan-900/10 blur-[130px] rounded-full pointer-events-none" />
-
       <div className="container mx-auto px-6 relative z-10">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="mb-14">
           <motion.div
             variants={childVariants}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-mono uppercase tracking-widest mb-4"
+            className="flex items-center gap-3 mb-3"
           >
-            <FiAward size={14} /> Verified Cloud, Data & SQL Credentials
+            <div className="h-[1px] w-8 bg-sky-400" />
+            <span className="text-sky-400 font-mono text-xs uppercase tracking-widest flex items-center gap-2">
+              <FiAward size={13} /> Verified Cloud, Data & SQL Credentials
+            </span>
           </motion.div>
           <motion.h2
             variants={childVariants}
-            className="text-3xl md:text-5xl font-bold tracking-tight mb-4"
+            className="text-3xl md:text-5xl font-bold tracking-tight mb-3 text-zinc-50"
           >
             Data Engineering & Cloud Certifications
           </motion.h2>
           <motion.p
             variants={childVariants}
-            className="text-gray-400 max-w-2xl mx-auto mb-6"
+            className="text-zinc-400 max-w-2xl"
           >
             Industry certifications spanning Databricks, Microsoft Azure,
             Microsoft Fabric, AI-enabled databases, SQL, and cloud platforms.
           </motion.p>
-          <motion.div
-            variants={childVariants}
-            className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-purple-600 mx-auto"
-          />
         </div>
 
         {/* Certifications Grid */}
         <motion.div
           variants={staggerContainer}
-          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto"
+          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-7xl mx-auto"
         >
           {certifications.map((cert) => {
             const Icon = cert.icon;
@@ -219,20 +216,15 @@ const DataEngineeringCertifications = () => {
               <motion.div
                 key={cert.title}
                 variants={childVariants}
-                whileHover={{ y: -4 }}
-                className={`glass-card p-6 rounded-2xl border ${cert.border} hover:border-white/25 transition-all duration-300 group relative overflow-hidden flex flex-col ${
-                  cert.featured ? "sm:col-span-2 bg-gradient-to-br from-orange-500/5 via-transparent to-cyan-500/5" : ""
-                }`}
+                className={`glass-card p-6 rounded-2xl border ${
+                  cert.featured ? "border-orange-500/40 sm:col-span-2" : "border-zinc-800"
+                } hover:border-zinc-700 hover:-translate-y-0.5 transition-all duration-300 group relative overflow-hidden flex flex-col`}
               >
-                <div
-                  className={`absolute -right-8 -top-8 w-28 h-28 ${cert.bg} rounded-full blur-2xl group-hover:blur-3xl transition-all pointer-events-none`}
-                />
-
                 <div className="flex items-start justify-between gap-3 mb-4 relative z-10">
                   <div
-                    className={`w-11 h-11 rounded-xl ${cert.bg} ${cert.color} border ${cert.border} flex items-center justify-center shrink-0`}
+                    className={`w-10 h-10 rounded-xl ${cert.bg} ${cert.color} border ${cert.border} flex items-center justify-center shrink-0`}
                   >
-                    <Icon size={22} />
+                    <Icon size={20} />
                   </div>
                   <span
                     className={`text-[11px] font-mono px-2.5 py-1 rounded-full ${cert.bg} ${cert.color} border ${cert.border}`}
@@ -241,24 +233,24 @@ const DataEngineeringCertifications = () => {
                   </span>
                 </div>
 
-                <div className="text-[11px] font-mono uppercase tracking-wider text-gray-400 mb-1.5 relative z-10">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5 relative z-10">
                   {cert.issuer} • {cert.category}
                 </div>
 
                 <h3
                   className={`${
                     cert.featured ? "text-lg md:text-xl" : "text-base"
-                  } font-bold text-white mb-2.5 leading-snug group-hover:text-cyan-300 transition-colors relative z-10`}
+                  } font-semibold text-zinc-100 mb-2.5 leading-snug group-hover:text-sky-400 transition-colors relative z-10`}
                 >
                   {cert.title}
                 </h3>
 
-                <p className="text-xs text-gray-400 leading-relaxed flex-grow relative z-10">
+                <p className="text-xs text-zinc-400 leading-relaxed flex-grow relative z-10">
                   {cert.focus}
                 </p>
 
-                <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs relative z-10">
-                  <span className="inline-flex items-center gap-1.5 text-gray-400 font-mono">
+                <div className="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between text-xs relative z-10">
+                  <span className="inline-flex items-center gap-1.5 text-zinc-400 font-mono">
                     <FiCheckCircle className={cert.color} size={13} />
                     Earned
                   </span>

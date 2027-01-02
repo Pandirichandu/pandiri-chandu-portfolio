@@ -97,31 +97,26 @@ const CodingStats = () => {
   ];
 
   return (
-    <section id="stats" className="py-20 relative overflow-hidden">
-      {/* Background Glows */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-purple-900/10 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-cyan-900/10 blur-[100px] rounded-full pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-900/5 blur-[140px] rounded-full pointer-events-none" />
-
+    <section id="stats" className="py-24 relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
         {/* Header Section */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-6">
           <div>
             <div className="flex items-center gap-3 mb-3">
-              <span className="relative flex h-3 w-3">
+              <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
               </span>
-              <span className="text-xs uppercase tracking-widest text-emerald-400 font-semibold bg-emerald-950/40 border border-emerald-500/20 px-3 py-1 rounded-full flex items-center gap-1.5">
-                Real-Time API Sync • Live Heatmaps
+              <span className="text-xs uppercase tracking-widest text-emerald-400 font-mono bg-emerald-950/40 border border-emerald-500/20 px-3 py-1 rounded-full">
+                Live Platform Analytics
               </span>
             </div>
 
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-3xl md:text-5xl font-bold tracking-tight mb-3 text-white"
+              className="text-3xl md:text-5xl font-bold tracking-tight mb-3 text-zinc-50"
             >
               Developer Analytics
             </motion.h2>
@@ -130,7 +125,7 @@ const CodingStats = () => {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-gray-400 max-w-xl text-sm md:text-base"
+              className="text-zinc-400 max-w-xl text-sm md:text-base"
             >
               Interactive activity heatmaps, live commit graphs, and problem-solving analytics across platforms.
             </motion.p>
@@ -139,24 +134,24 @@ const CodingStats = () => {
           {/* Sync Button, Codolio Link & Timestamp */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             {stats.lastUpdated && (
-              <span className="text-xs text-gray-500 self-center">
-                Synced: <span className="text-gray-300 font-mono">{stats.lastUpdated}</span>
+              <span className="text-xs text-zinc-500 self-center">
+                Synced: <span className="text-zinc-300 font-mono">{stats.lastUpdated}</span>
               </span>
             )}
             <a
               href="https://codolio.com/profile/Chandu265"
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-card px-4 py-2 rounded-xl border border-white/10 hover:border-purple-500/40 text-sm font-medium flex items-center justify-center gap-2 hover:bg-purple-500/10 text-purple-300 transition-all duration-300"
+              className="glass-card px-4 py-2 rounded-xl border border-zinc-800 hover:border-zinc-700 text-sm font-medium flex items-center justify-center gap-2 hover:bg-zinc-900 text-zinc-200 transition-colors"
             >
-              <FiCode className="text-base" />
+              <FiCode className="text-base text-sky-400" />
               <span>Codolio Profile</span>
               <FiExternalLink size={13} />
             </a>
             <button
               onClick={() => loadData(true)}
               disabled={isRefreshing}
-              className="glass-card px-4 py-2 rounded-xl border border-white/10 hover:border-cyan-500/40 text-sm font-medium flex items-center justify-center gap-2 hover:bg-cyan-500/10 text-cyan-400 transition-all duration-300 shadow-lg shadow-cyan-500/5 active:scale-95 disabled:opacity-50"
+              className="glass-card px-4 py-2 rounded-xl border border-sky-500/30 hover:border-sky-400 text-sm font-medium flex items-center justify-center gap-2 hover:bg-sky-500/10 text-sky-400 transition-colors active:scale-95 disabled:opacity-50"
             >
               <FiRefreshCw className={`text-base ${isRefreshing ? "animate-spin" : ""}`} />
               <span>{isRefreshing ? "Syncing..." : "Sync Live Data"}</span>
@@ -165,7 +160,7 @@ const CodingStats = () => {
         </div>
 
         {/* ── Tab Switcher Bar ── */}
-        <div className="flex items-center gap-2.5 p-1.5 bg-gray-950/70 rounded-2xl border border-white/10 max-w-2xl mb-8 backdrop-blur-md overflow-x-auto custom-scrollbar">
+        <div className="flex items-center gap-2 p-1.5 bg-zinc-900/80 rounded-2xl border border-zinc-800 max-w-2xl mb-8 backdrop-blur-md overflow-x-auto custom-scrollbar">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             const Icon = tab.icon;

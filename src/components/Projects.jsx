@@ -10,6 +10,7 @@ import {
 import intelliViewImg from "../assets/projects/intelliview.png";
 import aiWarfareImg from "../assets/projects/aiwarfare.png";
 import chessImg from "../assets/projects/chess.png";
+import neverBreakImg from "../assets/projects/neverbreak.jpg";
 
 const otherProjects = [
   {
@@ -87,52 +88,6 @@ const otherProjects = [
       "Utilizes distributed GPU computing for training and inference to handle large-scale data streams.",
   },
   {
-    title: "Smart Attendance System",
-    description:
-      "Automated attendance tracking using facial recognition and geolocation to ensure accurate and proxy-free logging.",
-    fullDescription:
-      "A dual-verification system that logs student attendance by matching their face via a webcam feed and validating their GPS location within the campus premises.",
-    tech: ["Python", "OpenCV", "Django", "React"],
-    github: "#",
-    live: "#",
-    architecture:
-      "React Native frontend for mobile access, Django backend for data management. OpenCV and dlib are used for facial feature extraction and matching.",
-    challenges: [
-      "Ensuring facial recognition works accurately under varying lighting conditions.",
-      "Preventing GPS spoofing on mobile devices.",
-    ],
-    features: [
-      "Facial recognition attendance",
-      "Geofencing validation",
-      "Automated reports generation",
-    ],
-    scalability:
-      "Database indexing and asynchronous task queues (Celery) are used to handle simultaneous attendance logging during peak hours.",
-  },
-  {
-    title: "Automated College Placement Portal",
-    description:
-      "A centralized platform connecting students and recruiters with automated resume parsing and interview scheduling.",
-    fullDescription:
-      "A full-stack application that streamlines the college placement process. Students can upload resumes which are automatically parsed for skills and matching job profiles.",
-    tech: ["MERN Stack", "Tailwind CSS", "AWS"],
-    github: "#",
-    live: "#",
-    architecture:
-      "Built on the MERN stack (MongoDB, Express, React, Node.js). Resume parsing is handled by an NLP microservice, and files are stored securely in AWS S3.",
-    challenges: [
-      "Building a robust resume parser capable of reading various PDF and Word formats.",
-      "Creating an efficient interview scheduling algorithm to prevent overlapping time slots.",
-    ],
-    features: [
-      "Automated resume parsing",
-      "Smart job matching",
-      "Integrated interview scheduler",
-    ],
-    scalability:
-      "Microservices architecture allows the resume parsing engine to scale independently from the main web application.",
-  },
-  {
     title: "Emotion Monitoring & Student Engagement System",
     description:
       "An academic computer-vision system for monitoring classroom engagement and emotional states to support educator insights.",
@@ -155,6 +110,32 @@ const otherProjects = [
     scalability:
       "Modular frame sampling and lightweight inference pipelines allow the analyzer to process concurrent classroom streams efficiently.",
   },
+  {
+    title: "Never Break — Daily Streak To-Do",
+    description:
+      "A multilingual (English, Telugu & Hindi) daily habit and streak-tracking web & installable app with private user accounts, Google sign-in, 9 PM check-ins, and growth heatmaps.",
+    fullDescription:
+      "Never Break is a daily streak and habit-building application designed for students, parents, elders, and professionals. Every account gets private task lists, unbroken daily streak tracking, a growth heatmap, gentle 9 PM nightly reminders, multi-language reading (English, తెలుగు, हिन्दी), and installable Browser + App/APK support.",
+    tech: ["React.js", "Tailwind CSS", "Google Auth", "PWA / APK", "Vercel"],
+    image: neverBreakImg,
+    github: null,
+    live: "https://never-break-todo.vercel.app/",
+    featuredSpan: true,
+    architecture:
+      "Responsive web application with per-user authentication (username/password & Google sign-in), dynamic multilingual UI switching across English, Telugu, and Hindi, theme switching, and installable PWA/APK packaging.",
+    challenges: [
+      "Supporting simultaneous multi-language UI rendering across English, Telugu, and Hindi (single or combined view).",
+      "Providing private per-user task lists, streak tracking, growth heatmaps, and 9 PM check-in reminders across web and mobile.",
+    ],
+    features: [
+      "Private per-user accounts + Google Sign-In",
+      "English, Telugu (తెలుగు) & Hindi (हिन्दी) multi-language mode",
+      "Growth Heatmap & 9 PM nightly check-in reminders",
+      "Installable across Browser, Android APK, iPhone, Tablet & PC",
+    ],
+    scalability:
+      "Cloud-hosted on Vercel with cross-device user authentication and installable app distribution for mobile and desktop.",
+  },
 ];
 
 const Projects = () => {
@@ -170,21 +151,26 @@ const Projects = () => {
       viewport={{ once: true, margin: "-100px" }}
     >
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <motion.h2
-            variants={childVariants}
-            className="text-3xl md:text-5xl font-bold tracking-tight mb-4"
-          >
-            More Projects
-          </motion.h2>
+        <div className="mb-14">
           <motion.div
             variants={childVariants}
-            className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-purple-600 mx-auto"
-          />
+            className="flex items-center gap-3 mb-3"
+          >
+            <div className="h-[1px] w-8 bg-sky-400" />
+            <span className="text-sky-400 font-mono text-xs tracking-widest uppercase">
+              Software, AI & Academic Work
+            </span>
+          </motion.div>
+          <motion.h2
+            variants={childVariants}
+            className="text-3xl md:text-5xl font-bold tracking-tight text-zinc-50"
+          >
+            Selected Projects
+          </motion.h2>
         </div>
 
         <motion.div
-          className="grid md:grid-cols-2 lg:grid-cols-2 gap-8"
+          className="grid md:grid-cols-2 lg:grid-cols-2 gap-6"
           variants={staggerContainer}
         >
           {otherProjects.map((project) => (
@@ -192,38 +178,44 @@ const Projects = () => {
               key={project.title}
               variants={childVariants}
               onClick={() => setSelectedProject(project)}
-              className="glass-card rounded-2xl border border-white/5 hover:-translate-y-2 hover:border-cyan-500/30 transition-all duration-300 group flex flex-col h-full relative overflow-hidden cursor-pointer"
+              className={`glass-card rounded-2xl border border-zinc-800 hover:-translate-y-1 hover:border-zinc-700 transition-all duration-300 group flex flex-col h-full relative overflow-hidden cursor-pointer ${
+                project.featuredSpan ? "md:col-span-2" : ""
+              }`}
             >
               {project.image ? (
-                <div className="w-full h-48 relative overflow-hidden border-b border-white/5">
+                <div
+                  className={`w-full relative overflow-hidden border-b border-zinc-800 ${
+                    project.featuredSpan ? "h-52 md:h-72" : "h-52"
+                  }`}
+                >
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500" />
+                  <div className="absolute inset-0 bg-zinc-950/15 group-hover:bg-transparent transition-colors duration-300" />
                 </div>
               ) : (
-                <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110 pointer-events-none z-0">
-                  <FiFolder size={120} />
+                <div className="absolute top-0 right-0 p-8 opacity-[0.04] group-hover:opacity-[0.08] transition-opacity pointer-events-none z-0">
+                  <FiFolder size={110} />
                 </div>
               )}
 
-              <div className="p-8 flex flex-col flex-grow relative z-10">
-                <div className="flex justify-between items-start mb-6 relative z-10">
-                  <div className="w-12 h-12 rounded-lg bg-cyan-900/30 flex items-center justify-center text-cyan-400 group-hover:bg-cyan-900/50 transition-colors">
-                    <FiFolder size={24} />
+              <div className="p-7 flex flex-col flex-grow relative z-10">
+                <div className="flex justify-between items-start mb-5 relative z-10">
+                  <div className="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 group-hover:bg-sky-500/15 transition-colors">
+                    <FiFolder size={21} />
                   </div>
-                  <div className="flex gap-4">
+                  <div className="flex gap-3">
                     {project.github && project.github !== "#" && (
                       <a
                         href={project.github}
                         onClick={(e) => e.stopPropagation()}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-gray-400 hover:text-white transition-colors"
+                        className="text-zinc-400 hover:text-white transition-colors"
                       >
-                        <FiGithub size={20} />
+                        <FiGithub size={19} />
                       </a>
                     )}
                     {project.live && project.live !== "#" && (
@@ -232,19 +224,19 @@ const Projects = () => {
                         onClick={(e) => e.stopPropagation()}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-gray-400 hover:text-cyan-400 transition-colors"
+                        className="text-zinc-400 hover:text-sky-400 transition-colors"
                       >
-                        <FiExternalLink size={20} />
+                        <FiExternalLink size={19} />
                       </a>
                     )}
                   </div>
                 </div>
 
-                <h3 className="text-xl font-bold mb-3 group-hover:text-cyan-400 transition-colors relative z-10">
+                <h3 className="text-xl font-semibold mb-2.5 text-zinc-100 group-hover:text-sky-400 transition-colors relative z-10">
                   {project.title}
                 </h3>
 
-                <p className="text-gray-400 mb-8 flex-grow relative z-10">
+                <p className="text-zinc-400 text-sm leading-relaxed mb-6 flex-grow relative z-10">
                   {project.description}
                 </p>
 
@@ -252,7 +244,7 @@ const Projects = () => {
                   {project.tech.map((tech) => (
                     <span
                       key={tech}
-                      className="text-xs font-mono text-gray-500 bg-white/5 px-2 py-1 rounded"
+                      className="text-xs font-mono text-zinc-300 bg-zinc-800/80 border border-zinc-700/60 px-2.5 py-1 rounded-md"
                     >
                       {tech}
                     </span>
@@ -268,7 +260,7 @@ const Projects = () => {
             href="https://github.com/Pandirichandu?tab=repositories"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 transition-colors border-b border-cyan-400/30 hover:border-cyan-400 pb-1"
+            className="inline-flex items-center gap-2 text-sky-400 hover:text-sky-300 transition-colors border-b border-sky-400/30 hover:border-sky-400 pb-1 text-sm"
           >
             View full archive on GitHub <FiExternalLink />
           </a>

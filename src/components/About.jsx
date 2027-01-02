@@ -73,23 +73,23 @@ const About = () => {
       <div className="container mx-auto px-6">
         <motion.div
           variants={childVariants}
-          className="flex items-center gap-4 mb-16"
+          className="flex items-center gap-4 mb-14"
         >
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-zinc-50">
             About Me
           </h2>
-          <div className="h-[1px] flex-1 bg-gradient-to-r from-cyan-500/50 to-transparent" />
+          <div className="h-[1px] flex-1 bg-zinc-800" />
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-14 items-center">
           {/* Text Content */}
           <motion.div
             variants={childVariants}
-            className="space-y-6 text-lg text-gray-300 leading-relaxed"
+            className="space-y-5 text-base md:text-lg text-zinc-300 leading-relaxed"
           >
             <p>
               I am a Computer Science and Engineering graduate (2026) from{" "}
-              <span className="text-white font-medium">
+              <span className="text-white font-semibold">
                 GMR Institute of Technology
               </span>
               , passionate about Data Engineering, Cloud Technologies, and
@@ -97,7 +97,7 @@ const About = () => {
             </p>
             <p>
               My primary career focus is{" "}
-              <span className="text-cyan-400 font-medium">
+              <span className="text-sky-400 font-medium">
                 Azure Data Engineering
               </span>
               , with hands-on project experience in SQL, Python, PySpark, Azure
@@ -132,7 +132,7 @@ const About = () => {
 
           {/* Stats Grid */}
           <motion.div
-            className="grid grid-cols-2 gap-6"
+            className="grid grid-cols-2 gap-5"
             variants={staggerContainer}
           >
             {[
@@ -140,41 +140,36 @@ const About = () => {
                 label: "Projects",
                 value: 10,
                 suffix: "+",
-                color: "from-cyan-400 to-blue-500",
+                accent: "text-sky-400",
               },
               {
                 label: "Users Served",
                 value: 100,
                 suffix: "+",
-                color: "from-purple-400 to-pink-500",
+                accent: "text-zinc-100",
               },
               {
                 label: "Technologies",
                 value: 15,
                 suffix: "+",
-                color: "from-green-400 to-emerald-500",
+                accent: "text-emerald-400",
               },
               {
                 label: "AI Systems Built",
                 value: 3,
                 suffix: "+",
-                color: "from-yellow-400 to-orange-500",
+                accent: "text-amber-400",
               },
             ].map((stat, index) => (
               <motion.div
                 key={index}
                 variants={childVariants}
-                className="glass-card p-6 flex flex-col justify-center items-center text-center border border-white/5 hover:border-white/20 transition-colors group relative overflow-hidden"
+                className="glass-card p-6 flex flex-col justify-center items-center text-center border border-zinc-800 hover:border-zinc-700 transition-colors"
               >
-                <div
-                  className={`absolute inset-0 bg-gradient-to-br ${stat.color} opacity-0 group-hover:opacity-10 transition-opacity duration-500`}
-                />
-                <div
-                  className={`text-4xl md:text-5xl font-black mb-2 bg-clip-text text-transparent bg-gradient-to-br ${stat.color}`}
-                >
+                <div className={`text-4xl md:text-5xl font-bold mb-2 tracking-tight ${stat.accent}`}>
                   <Counter from={0} to={stat.value} suffix={stat.suffix} />
                 </div>
-                <div className="text-sm text-gray-400 font-mono tracking-wide uppercase">
+                <div className="text-xs text-zinc-400 font-mono tracking-wider uppercase">
                   {stat.label}
                 </div>
               </motion.div>
@@ -185,20 +180,19 @@ const About = () => {
         {/* My Journey into Data Engineering Subsection */}
         <motion.div
           variants={childVariants}
-          className="mt-16 glass-card p-6 md:p-8 rounded-2xl border border-cyan-500/20 relative overflow-hidden"
+          className="mt-14 glass-card p-6 md:p-8 rounded-2xl border border-zinc-800 relative overflow-hidden"
         >
-          <div className="absolute -right-12 -top-12 w-48 h-48 bg-cyan-500/10 blur-[60px] pointer-events-none" />
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="space-y-4 max-w-3xl">
-              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-400">
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-sky-400">
                 <FiDatabase size={14} /> Continuous Technical Growth
               </div>
-              <h3 className="text-2xl md:text-3xl font-bold text-white">
+              <h3 className="text-2xl md:text-3xl font-bold text-zinc-100">
                 My Journey into Data Engineering
               </h3>
-              <p className="text-gray-300 leading-relaxed">
+              <p className="text-zinc-300 leading-relaxed text-sm md:text-base">
                 Alongside my background in Full Stack Software Development, my primary focus is{" "}
-                <span className="text-cyan-400 font-medium">
+                <span className="text-sky-400 font-medium">
                   Azure Data Engineering, ETL/ELT pipelines, Medallion Architecture, and big data analytics
                 </span>
                 . Building on my software engineering foundation, I have developed practical Data Engineering projects across Azure Data Factory, ADLS Gen2 / Blob Storage, Azure SQL Database, Azure Databricks, PySpark, Delta Lake, and Microsoft Fabric.
@@ -211,7 +205,7 @@ const About = () => {
                 ].map((role) => (
                   <span
                     key={role}
-                    className="text-xs font-mono px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300"
+                    className="text-xs font-mono px-3 py-1 rounded-full bg-zinc-800/90 border border-zinc-700 text-zinc-200"
                   >
                     Open to: {role}
                   </span>
@@ -219,7 +213,7 @@ const About = () => {
               </div>
             </div>
             <div className="shrink-0">
-              <div className="text-xs font-mono uppercase tracking-wider text-gray-400 mb-3">
+              <div className="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-3">
                 Download Resumes
               </div>
               <ResumeButtons variant="rounded" compact />

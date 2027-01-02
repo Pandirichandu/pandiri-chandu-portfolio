@@ -60,15 +60,6 @@ const AnimatedCounter = ({ from, to, duration = 2, suffix = "" }) => {
   );
 };
 
-const generateParticles = () => {
-  return [...Array(10)].map(() => ({
-    yTarget: Math.random() * (typeof window !== "undefined" ? window.innerHeight : 800),
-    duration: Math.random() * 5 + 5,
-    delay: Math.random() * 5,
-    left: `${Math.random() * 100}%`
-  }));
-};
-
 const Achievements = () => {
   const achievements = [
     {
@@ -139,70 +130,48 @@ const Achievements = () => {
     },
   ];
 
-  const [particles] = useState(generateParticles);
-
   return (
     <section id="achievements" className="py-24 relative overflow-hidden">
-      {/* Floating particles background */}
-      <div className="absolute inset-0 z-0">
-        {particles.map((p, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-1 h-1 bg-white/20 rounded-full"
-            animate={{
-              y: [p.yTarget, -10],
-              opacity: [0, 1, 0],
-            }}
-            transition={{
-              duration: p.duration,
-              repeat: Infinity,
-              ease: "linear",
-              delay: p.delay,
-            }}
-            style={{ left: p.left }}
-          />
-        ))}
-      </div>
-
       <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-16">
+        <div className="mb-14 max-w-6xl mx-auto">
+          <div className="flex items-center gap-3 mb-3">
+            <div className="h-[1px] w-8 bg-sky-400" />
+            <span className="text-sky-400 font-mono text-xs tracking-widest uppercase">
+              Highlights & Recognition
+            </span>
+          </div>
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-5xl font-bold tracking-tight mb-4"
+            className="text-3xl md:text-5xl font-bold tracking-tight text-zinc-50"
           >
             Certifications & Milestones
           </motion.h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-purple-600 mx-auto" />
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {achievements.map((item, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className={`glass-card p-8 rounded-2xl border ${item.border} hover:border-white/30 transition-all duration-300 group overflow-hidden relative ${
-                item.featured ? "md:col-span-2 lg:col-span-3" : ""
-              }`}
+              transition={{ duration: 0.45, delay: idx * 0.06 }}
+              className={`glass-card p-7 rounded-2xl border ${
+                item.featured ? "border-orange-500/40 md:col-span-2 lg:col-span-3" : "border-zinc-800"
+              } hover:border-zinc-700 transition-all duration-300 group relative`}
             >
-              <div
-                className={`absolute -right-10 -top-10 w-40 h-40 ${item.bg} rounded-full blur-[40px] group-hover:blur-[60px] transition-all`}
-              />
-
-              <div className="flex items-start gap-6 relative z-10">
+              <div className="flex items-start gap-5 relative z-10">
                 <div
-                  className={`w-14 h-14 rounded-xl ${item.bg} ${item.color} flex items-center justify-center shrink-0`}
+                  className={`w-12 h-12 rounded-xl ${item.bg} ${item.color} border ${item.border} flex items-center justify-center shrink-0`}
                 >
-                  <item.icon size={28} />
+                  <item.icon size={24} />
                 </div>
 
                 <div className="flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                    <div className={`text-4xl font-black ${item.color}`}>
+                    <div className={`text-3xl font-bold tracking-tight ${item.color}`}>
                       <AnimatedCounter
                         from={item.counter.from}
                         to={item.counter.to}
@@ -214,16 +183,16 @@ const Achievements = () => {
                         href={item.credentialUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className={`inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1 rounded-full ${item.bg} ${item.color} border ${item.border} hover:border-white/40 transition-colors`}
+                        className={`inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1 rounded-full ${item.bg} ${item.color} border ${item.border} hover:border-zinc-600 transition-colors`}
                       >
                         Verify Credential <FiExternalLink size={12} />
                       </a>
                     )}
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-2">
+                  <h3 className="text-lg font-semibold text-zinc-100 mb-1.5">
                     {item.title}
                   </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">
+                  <p className="text-zinc-400 text-sm leading-relaxed">
                     {item.desc}
                   </p>
                 </div>

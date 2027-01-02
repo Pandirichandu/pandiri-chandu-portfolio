@@ -43,31 +43,25 @@ const experiences = [
 
 const accentStyles = {
   blue: {
-    nodeBorder: "border-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.8)]",
-    nodeDot: "bg-blue-400",
-    cardBorder:
-      "border-blue-500/30 hover:border-blue-400 hover:shadow-[0_0_30px_rgba(59,130,246,0.12)]",
-    glow: "from-blue-500/5",
-    text: "text-blue-400",
-    hoverTitle: "group-hover:text-blue-400",
+    nodeBorder: "border-sky-400",
+    nodeDot: "bg-sky-400",
+    cardBorder: "border-zinc-800 hover:border-sky-500/40",
+    text: "text-sky-400",
+    hoverTitle: "group-hover:text-sky-400",
   },
   cyan: {
-    nodeBorder: "border-cyan-400 shadow-[0_0_15px_rgba(0,255,255,0.8)]",
-    nodeDot: "bg-cyan-400",
-    cardBorder:
-      "border-cyan-500/30 hover:border-cyan-400 hover:shadow-[0_0_30px_rgba(0,255,255,0.1)]",
-    glow: "from-cyan-500/5",
-    text: "text-cyan-400",
-    hoverTitle: "group-hover:text-cyan-400",
+    nodeBorder: "border-emerald-400",
+    nodeDot: "bg-emerald-400",
+    cardBorder: "border-zinc-800 hover:border-emerald-500/40",
+    text: "text-emerald-400",
+    hoverTitle: "group-hover:text-emerald-400",
   },
   purple: {
-    nodeBorder: "border-purple-400 shadow-[0_0_15px_rgba(168,85,247,0.8)]",
-    nodeDot: "bg-purple-400",
-    cardBorder:
-      "border-purple-500/30 hover:border-purple-400 hover:shadow-[0_0_30px_rgba(168,85,247,0.1)]",
-    glow: "from-purple-500/5",
-    text: "text-purple-400",
-    hoverTitle: "group-hover:text-purple-400",
+    nodeBorder: "border-zinc-500",
+    nodeDot: "bg-zinc-400",
+    cardBorder: "border-zinc-800 hover:border-zinc-700",
+    text: "text-zinc-400",
+    hoverTitle: "group-hover:text-zinc-200",
   },
 };
 
@@ -75,27 +69,26 @@ const Experience = () => {
   return (
     <section id="experience" className="py-24 relative">
       <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-20">
+        <div className="mb-16">
+          <div className="flex items-center gap-3 mb-3">
+            <div className="h-[1px] w-8 bg-sky-400" />
+            <span className="text-sky-400 font-mono text-xs tracking-widest uppercase">
+              Internships & Community
+            </span>
+          </div>
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-5xl font-bold tracking-tight mb-4"
+            className="text-3xl md:text-5xl font-bold tracking-tight text-zinc-50"
           >
             Professional Experience
           </motion.h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-purple-600 mx-auto" />
         </div>
 
         <div className="max-w-4xl mx-auto relative">
-          {/* Animated Timeline Path */}
-          <motion.div
-            initial={{ height: 0 }}
-            whileInView={{ height: "100%" }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, ease: "easeInOut" }}
-            className="absolute left-[28px] md:left-1/2 md:-translate-x-1/2 top-0 w-[2px] bg-gradient-to-b from-blue-500 via-cyan-500 to-purple-500 z-0"
-          />
+          {/* Timeline Track */}
+          <div className="absolute left-[28px] md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-[1px] bg-zinc-800 z-0" />
 
           {experiences.map((exp, idx) => {
             const isRightOnDesktop = idx % 2 === 0;
