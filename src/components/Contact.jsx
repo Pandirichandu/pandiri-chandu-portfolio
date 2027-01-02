@@ -406,7 +406,7 @@ const Contact = () => {
                   <div>
                     <div className="text-xs text-gray-500 mb-0.5">Location</div>
                     <div className="text-base font-medium text-white">
-                      Baruva, Srikakulam, AP, India
+                      Baruva, Sompeta, Srikakulam, AP, India
                     </div>
                   </div>
                 </div>
